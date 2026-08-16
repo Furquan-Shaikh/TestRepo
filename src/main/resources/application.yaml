@@ -1,0 +1,95 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: startup-ticketing-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ticketing_db
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: startup_crm_db  # just to refer for native quries
+
+
+  servlet:
+     multipart:
+     max-file-size: 50MB
+     max-request-size: 50MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "***"
+    password: "***"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    org.springframework.web: INFO
+    org.springframework.security: WARN
+
+
+
+
+
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          google:
+#            client-id: "2823googleusercontent.com"
+#            client-secret: "GOCSPXI2KCe-z1-5uBSgcLAGhP"
+#            scope: profile, email
+#            redirect-uri: http://localhost:8080/login/oauth2/code/google
+#            authorization-grant-type: authorization_code
+#            client-name: Google
+#
+#          facebook:
+#            client-id: ${FACEBOOK_CLIENT_ID}
+#            client-secret: ${FACEBOOK_CLIENT_SECRET}
+#            redirect-uri: ${FACEBOOK_REDIRECT_URI}
+#            scope: public_profile, email
+#
+#          github:
+#            client-id: ${GITHUB_CLIENT_ID}
+#            client-secret: ${GITHUB_CLIENT_SECRET}
+#            redirect-uri: ${GITHUB_REDIRECT_URI}
+
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: false
+#    open-in-view: false
+#    properties:
+#      hibernate:
+#        default_schema: startup_crm_db  # just to refer for native quries
+
+
+
+jwt:
+  secretKey: gHo+hQZ3UjtYmoaOO00XZ4I+iIVd1iM1pm2AhfGXbkk=
+  expirationMs: 3600000  # Token expiration in milliseconds (1 hour)
+  refreshExpirationMs: 86400000  # Refresh token expiration (24 hours)
+
