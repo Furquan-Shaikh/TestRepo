@@ -1,0 +1,248 @@
+Microsoft Windows [Version 10.0.26200.7628]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>notepad "C:\ProgramData\MySQL\MySQL Server 8.0\my.ini"
+
+C:\Windows\System32>notepad "C:\ProgramData\MySQL\MySQL Server 8.0\my.ini"
+
+C:\Windows\System32>[mysqld]
+'[mysqld]' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>basedir="C:/Program Files/MySQL/MySQL Server 8.0/"
+'basedir' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>datadir="C:/ProgramData/MySQL/MySQL Server 8.0/Data"
+'datadir' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>port=3306
+'port' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>[mysqld]
+'[mysqld]' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>basedir="C:/Program Files/MySQL/MySQL Server 8.0/"
+'basedir' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>datadir="C:/ProgramData/MySQL/MySQL Server 8.0/Data"
+'datadir' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>port=3306
+'port' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Windows\System32>dir "C:\ProgramData\MySQL\MySQL Server 8.0\Data"
+ Volume in drive C is OS
+ Volume Serial Number is 26E0-53A7
+
+ Directory of C:\ProgramData\MySQL\MySQL Server 8.0\Data
+
+01/28/2026  07:46 PM    <DIR>          .
+09/18/2024  09:39 AM    <DIR>          ..
+01/28/2026  07:51 PM           196,608 #ib_16384_0.dblwr
+01/28/2026  07:45 PM         8,585,216 #ib_16384_1.dblwr
+01/28/2026  07:46 PM    <DIR>          #innodb_redo
+01/28/2026  07:46 PM    <DIR>          #innodb_temp
+09/18/2024  09:39 AM                56 auto.cnf
+09/18/2024  09:39 AM             1,705 ca-key.pem
+09/18/2024  09:39 AM             1,112 ca.pem
+09/18/2024  09:39 AM             1,112 client-cert.pem
+09/18/2024  09:39 AM             1,705 client-key.pem
+10/21/2024  12:14 PM    <DIR>          dratech
+10/15/2024  01:23 PM    <DIR>          ecommerce
+01/28/2026  07:46 PM        12,582,912 ibdata1
+01/28/2026  07:51 PM        12,582,912 ibtmp1
+01/28/2026  07:45 PM             8,813 ib_buffer_pool
+01/28/2026  07:44 PM    <DIR>          mysql
+01/28/2026  07:46 PM        32,505,856 mysql.ibd
+01/28/2026  07:44 PM                 6 mysql_upgrade_info
+01/09/2026  11:47 AM    <DIR>          performance_schema
+09/18/2024  09:39 AM             1,705 private_key.pem
+09/18/2024  09:39 AM               452 public_key.pem
+09/18/2024  09:39 AM             1,112 server-cert.pem
+09/18/2024  09:39 AM             1,705 server-key.pem
+01/09/2026  11:48 AM               157 SHYAM-bin.000024
+01/09/2026  11:50 AM               157 SHYAM-bin.000025
+01/09/2026  11:50 AM               157 SHYAM-bin.000026
+01/09/2026  11:51 AM               157 SHYAM-bin.000027
+01/09/2026  11:51 AM               157 SHYAM-bin.000028
+01/09/2026  11:54 AM               157 SHYAM-bin.000029
+01/09/2026  11:54 AM               157 SHYAM-bin.000030
+01/09/2026  11:54 AM               157 SHYAM-bin.000031
+01/09/2026  11:56 AM               157 SHYAM-bin.000032
+01/09/2026  11:57 AM               157 SHYAM-bin.000033
+01/09/2026  11:58 AM               157 SHYAM-bin.000034
+01/09/2026  11:59 AM               157 SHYAM-bin.000035
+01/09/2026  12:01 PM               157 SHYAM-bin.000036
+01/09/2026  12:01 PM               157 SHYAM-bin.000037
+01/09/2026  12:03 PM               157 SHYAM-bin.000038
+01/09/2026  12:27 PM               157 SHYAM-bin.000039
+01/09/2026  12:28 PM               157 SHYAM-bin.000040
+01/09/2026  12:29 PM               157 SHYAM-bin.000041
+01/28/2026  06:13 PM               157 SHYAM-bin.000042
+01/28/2026  07:44 PM               157 SHYAM-bin.000043
+01/28/2026  07:45 PM               180 SHYAM-bin.000044
+01/28/2026  07:46 PM               478 SHYAM-bin.000045
+01/28/2026  07:46 PM               418 SHYAM-bin.index
+01/28/2026  07:46 PM             8,817 SHYAM-slow.log
+01/28/2026  06:13 PM            58,995 SHYAM.err
+01/28/2026  07:46 PM                 6 Shyam.pid
+09/18/2024  09:39 AM    <DIR>          sys
+10/23/2024  10:53 AM    <DIR>          techusers
+01/28/2026  07:48 PM        16,777,216 undo_001
+01/28/2026  07:48 PM        16,777,216 undo_002
+              44 File(s)    100,099,453 bytes
+              10 Dir(s)  104,326,725,632 bytes free
+
+C:\Windows\System32>dir "C:\ProgramData\MySQL\MySQL Server 8.0\Data"
+ Volume in drive C is OS
+ Volume Serial Number is 26E0-53A7
+
+ Directory of C:\ProgramData\MySQL\MySQL Server 8.0\Data
+
+01/28/2026  07:46 PM    <DIR>          .
+09/18/2024  09:39 AM    <DIR>          ..
+01/28/2026  07:51 PM           196,608 #ib_16384_0.dblwr
+01/28/2026  07:45 PM         8,585,216 #ib_16384_1.dblwr
+01/28/2026  07:46 PM    <DIR>          #innodb_redo
+01/28/2026  07:46 PM    <DIR>          #innodb_temp
+09/18/2024  09:39 AM                56 auto.cnf
+09/18/2024  09:39 AM             1,705 ca-key.pem
+09/18/2024  09:39 AM             1,112 ca.pem
+09/18/2024  09:39 AM             1,112 client-cert.pem
+09/18/2024  09:39 AM             1,705 client-key.pem
+10/21/2024  12:14 PM    <DIR>          dratech
+10/15/2024  01:23 PM    <DIR>          ecommerce
+01/28/2026  07:46 PM        12,582,912 ibdata1
+01/28/2026  07:51 PM        12,582,912 ibtmp1
+01/28/2026  07:45 PM             8,813 ib_buffer_pool
+01/28/2026  07:44 PM    <DIR>          mysql
+01/28/2026  07:46 PM        32,505,856 mysql.ibd
+01/28/2026  07:44 PM                 6 mysql_upgrade_info
+01/09/2026  11:47 AM    <DIR>          performance_schema
+09/18/2024  09:39 AM             1,705 private_key.pem
+09/18/2024  09:39 AM               452 public_key.pem
+09/18/2024  09:39 AM             1,112 server-cert.pem
+09/18/2024  09:39 AM             1,705 server-key.pem
+01/09/2026  11:48 AM               157 SHYAM-bin.000024
+01/09/2026  11:50 AM               157 SHYAM-bin.000025
+01/09/2026  11:50 AM               157 SHYAM-bin.000026
+01/09/2026  11:51 AM               157 SHYAM-bin.000027
+01/09/2026  11:51 AM               157 SHYAM-bin.000028
+01/09/2026  11:54 AM               157 SHYAM-bin.000029
+01/09/2026  11:54 AM               157 SHYAM-bin.000030
+01/09/2026  11:54 AM               157 SHYAM-bin.000031
+01/09/2026  11:56 AM               157 SHYAM-bin.000032
+01/09/2026  11:57 AM               157 SHYAM-bin.000033
+01/09/2026  11:58 AM               157 SHYAM-bin.000034
+01/09/2026  11:59 AM               157 SHYAM-bin.000035
+01/09/2026  12:01 PM               157 SHYAM-bin.000036
+01/09/2026  12:01 PM               157 SHYAM-bin.000037
+01/09/2026  12:03 PM               157 SHYAM-bin.000038
+01/09/2026  12:27 PM               157 SHYAM-bin.000039
+01/09/2026  12:28 PM               157 SHYAM-bin.000040
+01/09/2026  12:29 PM               157 SHYAM-bin.000041
+01/28/2026  06:13 PM               157 SHYAM-bin.000042
+01/28/2026  07:44 PM               157 SHYAM-bin.000043
+01/28/2026  07:45 PM               180 SHYAM-bin.000044
+01/28/2026  07:46 PM               478 SHYAM-bin.000045
+01/28/2026  07:46 PM               418 SHYAM-bin.index
+01/28/2026  07:46 PM             8,817 SHYAM-slow.log
+01/28/2026  06:13 PM            58,995 SHYAM.err
+01/28/2026  07:46 PM                 6 Shyam.pid
+09/18/2024  09:39 AM    <DIR>          sys
+10/23/2024  10:53 AM    <DIR>          techusers
+01/28/2026  07:48 PM        16,777,216 undo_001
+01/28/2026  07:48 PM        16,777,216 undo_002
+              44 File(s)    100,099,453 bytes
+              10 Dir(s)  104,326,725,632 bytes free
+
+C:\Windows\System32>mkdir "C:\ProgramData\MySQL\MySQL Server 8.0\Data"
+A subdirectory or file C:\ProgramData\MySQL\MySQL Server 8.0\Data already exists.
+
+C:\Windows\System32>mysqld --initialize-insecure --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini"
+
+C:\Windows\System32>mysqld --initialize-insecure --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini"
+
+C:\Windows\System32>mysqld --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini" --console
+2026-01-28T14:42:38.394578Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe (mysqld 8.0.44) starting as process 17992
+2026-01-28T14:42:38.406358Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-01-28T14:42:38.924897Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-01-28T14:42:39.127360Z 0 [System] [MY-010229] [Server] Starting XA crash recovery...
+2026-01-28T14:42:39.134608Z 0 [System] [MY-010232] [Server] XA crash recovery finished.
+2026-01-28T14:42:39.186937Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-01-28T14:42:39.187112Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-01-28T14:42:39.229162Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060
+2026-01-28T14:42:39.229435Z 0 [System] [MY-010931] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: ready for connections. Version: '8.0.44'  socket: ''  port: 3306  MySQL Community Server - GPL.
+2026-01-28T14:43:50.741431Z 0 [System] [MY-013105] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Normal shutdown.
+^C
+C:\Windows\System32>mysqld --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini" --console
+2026-01-28T14:43:51.009649Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe (mysqld 8.0.44) starting as process 14224
+2026-01-28T14:43:51.019876Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-01-28T14:43:51.020832Z 1 [ERROR] [MY-012271] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-01-28T14:43:51.020968Z 1 [ERROR] [MY-012278] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-01-28T14:43:51.021023Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-01-28T14:43:51.021463Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-01-28T14:43:51.021616Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-01-28T14:43:51.022126Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Shutdown complete (mysqld 8.0.44)  MySQL Community Server - GPL.
+
+C:\Windows\System32>net start MySQL80
+The MySQL80 service is starting.2026-01-28T14:43:51.811209Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Shutdown complete (mysqld 8.0.44)  MySQL Community Server - GPL.
+
+The MySQL80 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+
+C:\Windows\System32>net start MySQL80
+The MySQL80 service is starting.
+The MySQL80 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+
+C:\Windows\System32>net start MySQL80
+The MySQL80 service is starting.
+The MySQL80 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+
+C:\Windows\System32>net start MySQL80
+The MySQL80 service is starting.
+The MySQL80 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+
+C:\Windows\System32>net start MySQL80
+The MySQL80 service is starting.
+The MySQL80 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+
+C:\Windows\System32>mysqld --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini" --init-file="C:\Users\raish\pds.txt" --console
+2026-01-28T14:44:48.904085Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe (mysqld 8.0.44) starting as process 20356
+2026-01-28T14:44:48.917306Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-01-28T14:44:49.258911Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-01-28T14:44:49.525662Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-01-28T14:44:49.525831Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-01-28T14:44:49.585148Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060
+2026-01-28T14:44:49.585389Z 0 [System] [MY-010931] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: ready for connections. Version: '8.0.44'  socket: ''  port: 3306  MySQL Community Server - GPL.

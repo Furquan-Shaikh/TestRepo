@@ -1,0 +1,17 @@
+M-365 Dynamics
+
+3 types of projects:
+1)functioning
+2)support
+3)implementation-create from scratch 
+
+1)what is lcs?
+2)what is ERP?
+
+imp package:fiundation,suite,platform
+
+Data types:
+premative data types:
+EDT
+Enum
+
