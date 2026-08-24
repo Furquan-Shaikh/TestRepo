@@ -1,0 +1,68 @@
+<div class="greeting-text">
+    {{ greeting }},
+    <span class="user">{{ userData?.firstName }} {{ userData?.lastName }}</span>
+</div>
+
+<div class="dashboard">
+    <div class="card" [class.expand-card]="isRecentsExpanded">
+        <div class="cardheader">
+            <div class="card-title">Recents</div>
+            <div class="right">
+                <span class="icon" (click)="toggleRecents()">
+                    {{ isRecentsExpanded ? '✖' : '⤢' }}
+                </span>
+                <span class="icon">⋯</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div *ngFor="let item of recents" class="recent-item" (click)="openRecent(item)">
+                <span class="title">{{ item.title }}</span>
+                <span class="source">• {{ item.source }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" [class.expand-card]="isAssignedExpanded">
+        <div class="cardheader">
+            <div class="card-title">Assigned to me</div>
+            <div class="right">
+                <span class="icon" (click)="openAddTask()">+</span>
+                <span class="icon" (click)="toggleAssigned()">
+                    {{ isAssignedExpanded ? '✖' : '⤢' }}
+                </span>
+                <span class="icon">⋯</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <app-status-card (taskUpdatedEvent)="onTaskUpdated($event)"></app-status-card>
+        </div>
+    </div>
+
+    <div class="card" [class.expand-card]="isPersonalExpanded">
+        <div class="cardheader">
+            <div class="card-title">Personal List</div>
+            <div class="right">
+                <span class="icon" (click)="togglePersonal()">
+                    {{ isPersonalExpanded ? '✖' : '⤢' }}
+                </span>
+                <span class="icon">⋯</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <app-personal-list></app-personal-list>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Agenda</div>
+    </div>
+    
+    <div class="card">
+        <div class="card-title">CRM News</div>
+    </div>
+
+</div>
+
+<app-task-detail-panel *ngIf="selectedTask" [task]="selectedTask" (closed)="closePanel()"
+    (taskUpdated)="onTaskUpdated($event)">
+</app-task-detail-panel>

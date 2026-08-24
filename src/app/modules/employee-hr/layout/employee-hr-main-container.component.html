@@ -1,0 +1,90 @@
+<div class="employee-hr-shell" [class.sidebar-open]="isSidebarOpen">
+  <button
+    class="sidebar-overlay"
+    type="button"
+    [class.show]="isSidebarOpen"
+    aria-label="Close sidebar"
+    (click)="closeSidebar()"
+  ></button>
+
+  <aside class="employee-hr-sidebar" [class.open]="isSidebarOpen">
+    <div class="sidebar-top">
+      <div class="brand-wrap">
+        <h2>HR PORTAL</h2>
+        <p class="brand-eyebrow">Employee Self Service</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="My HR Space menu">
+        <a routerLink="/my-hr-space/home" routerLinkActive="active-link" (click)="closeSidebar()">Home</a>
+        <div class="dropdown">
+
+  <a class="dropdown-title" (click)="toggleOnboarding()">
+  <span>Onboarding</span>
+  <span>{{ isOnboardingOpen ? '▲' : '▼' }}</span>
+</a>
+
+  <div class="submenu" *ngIf="isOnboardingOpen">
+
+  <a routerLink="/my-hr-space/basic-information"
+     routerLinkActive="active-link">
+    Basic Information
+  </a>
+
+  <a href="javascript:void(0)">Personal Information</a>
+
+  <a href="javascript:void(0)">Family Information</a>
+
+  <a href="javascript:void(0)">Professional Information</a>
+
+  <a href="javascript:void(0)">Health Insurance</a>
+
+  <a href="javascript:void(0)">Employee Other Details</a>
+
+  <a href="javascript:void(0)">Bank</a>
+
+  <a href="javascript:void(0)">Previous Employer Details</a>
+
+  <a href="javascript:void(0)">Social Profile</a>
+
+</div>
+
+</div>
+        
+        <a routerLink="/my-hr-space/profile" routerLinkActive="active-link" (click)="closeSidebar()">Profile</a>
+        <a routerLink="/my-hr-space/add-user-profile" routerLinkActive="active-link" (click)="closeSidebar()">Add User Profile</a>
+        <a routerLink="/my-hr-space/user-details" routerLinkActive="active-link" (click)="closeSidebar()">Get User Details</a>
+        <a routerLink="/my-hr-space/leaves" routerLinkActive="active-link" (click)="closeSidebar()">Leave and Attendance</a>
+        <a routerLink="/my-hr-space/payroll" routerLinkActive="active-link" (click)="closeSidebar()">Payroll and Compensation</a>
+        <a routerLink="/my-hr-space/policies" routerLinkActive="active-link" (click)="closeSidebar()">Policies</a>
+        <a routerLink="/my-hr-space/helpdesk" routerLinkActive="active-link" (click)="closeSidebar()">Helpdesk</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a class="back-dashboard-btn" routerLink="/layout/dashboard" (click)="closeSidebar()">
+        Back to Home Dashboard
+      </a>
+    </div>
+  </aside>
+
+  <div class="employee-hr-main-area">
+    <header class="employee-hr-header">
+      <button type="button" class="menu-button" aria-label="Toggle sidebar" (click)="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="header-title-group">
+        <h1>My HR Space</h1>
+        <p>Dedicated employee HR portal</p>
+      </div>
+    </header>
+
+    <main class="employee-hr-content">
+      <div class="content-card" [@routeFade]="getRouteKey(outlet)">
+        <router-outlet #outlet="outlet"></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

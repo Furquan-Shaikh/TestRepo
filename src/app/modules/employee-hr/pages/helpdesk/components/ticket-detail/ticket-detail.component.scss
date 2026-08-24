@@ -1,0 +1,230 @@
+:host {
+  display: block;
+}
+
+.ticket-detail {
+  display: grid;
+  gap: 0.9rem;
+  border: 1px solid #dde5f0;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.95rem;
+}
+
+.ticket-detail--empty {
+  color: #617188;
+}
+
+.ticket-detail--empty p {
+  margin: 0;
+}
+
+.ticket-detail__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.ticket-detail__head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #1f3558;
+}
+
+.ticket-detail__head p {
+  margin: 0.35rem 0 0;
+  color: #5f6f86;
+  font-size: 0.82rem;
+}
+
+.status-pill {
+  border-radius: 999px;
+  background: #e8f7ef;
+  color: #1d7b4b;
+  padding: 0.18rem 0.56rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.status-pill--closed {
+  background: #eceff4;
+  color: #4a5869;
+}
+
+.thread-zone {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 360px;
+  overflow: auto;
+  padding: 0.4rem;
+  background: #f7f9fc;
+  border: 1px solid #e2e8f2;
+  border-radius: 8px;
+}
+
+.thread-empty {
+  color: #6c7b90;
+  text-align: center;
+  padding: 0.7rem;
+}
+
+.thread-message {
+  max-width: 80%;
+  border-radius: 10px;
+  padding: 0.6rem 0.72rem;
+  border: 1px solid #dce5f2;
+  background: #eff2f7;
+  color: #1f324d;
+}
+
+.thread-message--employee {
+  justify-self: end;
+  background: #e7f1ff;
+  border-color: #c6daf8;
+}
+
+.thread-message--agent {
+  justify-self: start;
+  background: #f2f3f6;
+  border-color: #dde3ee;
+}
+
+.thread-message header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  color: #5d6f88;
+}
+
+.thread-message p {
+  margin: 0;
+  line-height: 1.35;
+  font-size: 0.84rem;
+}
+
+.thread-message a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #2c63b8;
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.thread-message a:hover {
+  text-decoration: underline;
+}
+
+.reply-zone {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.closed-note {
+  margin: 0;
+  color: #8a3030;
+  background: #fff5f5;
+  border: 1px solid #efc4c4;
+  border-radius: 8px;
+  padding: 0.45rem 0.58rem;
+  font-size: 0.8rem;
+}
+
+.reply-zone label {
+  font-weight: 600;
+  color: #224066;
+}
+
+.reply-zone textarea {
+  border: 1px solid #c8d8eb;
+  border-radius: 8px;
+  padding: 0.58rem 0.68rem;
+  font: inherit;
+  resize: vertical;
+  min-height: 90px;
+}
+
+.reply-zone textarea:focus {
+  outline: 2px solid #9fc4ef;
+  border-color: #8fb9ea;
+}
+
+.reply-zone textarea:disabled {
+  background: #f0f3f8;
+  color: #6f7f93;
+  cursor: not-allowed;
+}
+
+.reply-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.attach-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c8d8eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2d4667;
+  padding: 0.35rem 0.68rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.attach-btn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.attach-btn--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.attach-btn--disabled input {
+  cursor: not-allowed;
+}
+
+.submit-btn {
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2d6dd6, #31a4e5);
+  color: #ffffff;
+  padding: 0.45rem 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.file-name {
+  margin: 0;
+  color: #4a5d79;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .thread-message {
+    max-width: 94%;
+  }
+
+  .ticket-detail__head {
+    flex-direction: column;
+  }
+
+  .reply-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

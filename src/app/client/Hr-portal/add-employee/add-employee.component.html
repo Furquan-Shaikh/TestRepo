@@ -1,0 +1,97 @@
+<div class="employee-card">
+
+  <div class="card-header">
+    <h2>Add Employee</h2>
+  </div>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+
+    <!-- 🔹 BASIC -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+
+      <div class="form-row">
+        <input type="text" placeholder="First Name" formControlName="firstName">
+        <input type="text" placeholder="Last Name" formControlName="lastName">
+      </div>
+
+      <div class="form-row">
+        <input type="email" placeholder="Email" formControlName="email">
+        <input type="text" placeholder="Phone" formControlName="phone">
+      </div>
+    </div>
+
+    <!-- 🔹 PROFESSIONAL -->
+    <div class="form-section">
+      <h3>Professional Details</h3>
+
+      <div class="form-row">
+        <input type="text" placeholder="Department" formControlName="department">
+        <input type="text" placeholder="Designation" formControlName="designation">
+      </div>
+
+      <div class="form-row">
+        <select formControlName="role">
+          <option value="">Select Role</option>
+          <option value="DEVELOPER">Developer</option>
+          <option value="TESTER">Tester</option>
+          <option value="HR">HR</option>
+          <option value="MANAGER">Manager</option>
+        </select>
+
+        <input type="number" placeholder="Salary" formControlName="salary">
+      </div>
+    </div>
+
+    <!-- 🔹 IDENTITY -->
+    <div class="form-section">
+      <h3>Identity Details</h3>
+
+      <div class="form-row">
+        <input type="text" placeholder="PAN Number" formControlName="panNumber">
+        <input type="text" placeholder="Aadhaar Number" formControlName="aadhaarNumber">
+      </div>
+    </div>
+
+    <!-- 🔹 BANK -->
+    <div class="form-section">
+      <h3>Bank Details</h3>
+
+      <div class="form-row">
+        <input type="text" placeholder="Bank Name" formControlName="bankName">
+        <input type="text" placeholder="Account Number" formControlName="accountNumber">
+      </div>
+
+      <div class="form-row">
+        <input type="text" placeholder="IFSC Code" formControlName="ifscCode">
+        <input type="text" placeholder="Emergency Contact" formControlName="emergencyContact">
+      </div>
+    </div>
+
+    <!-- 🔹 OTHER -->
+    <div class="form-section">
+      <h3>Additional Information</h3>
+
+      <div class="form-row">
+        <input type="date" formControlName="joiningDate">
+        <select formControlName="status">
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <input type="number" placeholder="Experience" formControlName="experience">
+        <input type="text" placeholder="Qualification" formControlName="qualification">
+      </div>
+
+      <textarea placeholder="Address" formControlName="address"></textarea>
+    </div>
+
+    <button type="submit" class="save-btn">
+      💾 Save Employee
+    </button>
+
+  </form>
+
+</div>

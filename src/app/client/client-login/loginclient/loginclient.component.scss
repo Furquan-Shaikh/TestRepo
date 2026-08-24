@@ -1,0 +1,160 @@
+// ======================
+// Variables
+// ======================
+$primary: #4e73df;
+$secondary: #1cc88a;
+$card-bg: #ffffff;
+$text-dark: #2e3a59;
+$text-light: #6c757d;
+$error: #e74a3b;
+
+// ======================
+// Page Background
+// ======================
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $primary, $secondary);
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+// ======================
+// Login Card
+// ======================
+form {
+  width: 100%;
+  max-width: 420px;
+  background: $card-bg;
+  padding: 40px 35px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.4s ease-in-out;
+
+  // Headline (if you add one above form)
+  &::before {
+    content: "Welcome to Client Login Page";
+    display: block;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+    text-align: left;
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: block;
+      color: $text-dark;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #d1d3e2;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #f8f9fc;
+
+      &:focus {
+        border-color: $primary;
+        background: #ffffff;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.2);
+      }
+    }
+
+    small {
+      color: $error;
+      font-size: 12px;
+      margin-top: 4px;
+      display: block;
+    }
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(90deg, #6f42c1, $primary);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(90deg, #5a32a3, #2e59d9);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+// ======================
+// Animation
+// ======================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-popup {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #f5c6cb;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-popup-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #721c24 !important;
+  font-size: 20px !important;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 5px !important;
+  margin: 0 !important;
+  width: auto !important;
+  display: inline-block;
+  line-height: 1;
+}
+
+.close-popup-btn:hover {
+  background: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
+  color: #491217 !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,311 @@
+<ng-container *ngIf="task as t">
+<div class="panel-backdrop" (click)="onBackdropClick($event)">
+  <div class="panel-container">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="panel-topbar">
+      <div class="topbar-left">
+        <span class="breadcrumb">
+          <span class="crumb-icon">📋</span>
+          <span class="crumb-text">Ticketing Module</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-text">List</span>
+        </span>
+        <span class="task-type-badge">
+          <span class="dot"></span>{{ t.type || 'TICKET' }}
+        </span>
+      </div>
+      <div class="topbar-right">
+        <span class="created-label">Created {{ formatDate(t.createdAt) }}</span>
+        <button class="icon-btn close-btn" (click)="close()" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SPLIT BODY ===== -->
+    <div class="panel-body">
+
+      <!-- ========== LEFT ========== -->
+      <div class="panel-left">
+        <div class="left-scroll">
+
+          <!-- Task Title -->
+          <h1 class="task-title">{{ t.title }}</h1>
+
+          <!-- ===== DESCRIPTION ===== -->
+          <div class="desc-section">
+            <div class="desc-header">
+              <span class="desc-label">Description</span>
+              <button class="desc-edit-btn" *ngIf="!isEditingDescription" (click)="startEditingDescription()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Edit
+              </button>
+            </div>
+
+            <!-- DISPLAY MODE -->
+            <div *ngIf="!isEditingDescription" class="desc-display-box">
+              <div
+                class="desc-content ql-editor"
+                [class.desc-collapsed]="hasLongDesc && !isDescExpanded"
+                [innerHTML]="descriptionHtml || '<span class=\'desc-placeholder\'>Click Edit to add a description...</span>'"
+                (click)="startEditingDescription()">
+              </div>
+              <!-- Show more / less button -->
+              <button *ngIf="hasLongDesc" class="show-more-btn" (click)="toggleDesc()">
+                {{ isDescExpanded ? '▲ Show less' : '▼ Show more' }}
+              </button>
+            </div>
+
+            <!-- EDIT MODE -->
+            <div class="desc-editor-wrapper" *ngIf="isEditingDescription">
+              <div #descEditorContainer class="desc-quill-container"></div>
+              <div class="desc-editor-actions">
+                <button class="desc-save-btn" (click)="saveDescription()" [disabled]="isSavingDescription">
+                  {{ isSavingDescription ? 'Saving...' : 'Save' }}
+                </button>
+                <button class="desc-cancel-btn" (click)="cancelEditDescription()">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== METADATA ===== -->
+          <div class="meta-section">
+
+            <!-- STATUS -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Status
+              </div>
+              <div class="meta-value" style="position:relative">
+                <span class="status-chip" [ngClass]="getStatusClass(t.status)"
+                  (click)="isEditingStatus = true"
+                  *ngIf="!isEditingStatus">
+                  {{ t.status }}
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+                <div class="status-dropdown" *ngIf="isEditingStatus">
+                  <div *ngFor="let s of statusOptions"
+                    class="dropdown-item" [ngClass]="getStatusClass(s)"
+                    (click)="updateStatus(s)">
+                    <span *ngIf="isUpdatingStatus && s === t.status" class="updating-dot"></span>
+                    {{ s }}
+                  </div>
+                  <div class="dropdown-item cancel-item" (click)="isEditingStatus = false">Cancel</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRIORITY — display only, no editing -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Priority
+              </div>
+              <div class="meta-value">
+                <span class="priority-chip" [ngClass]="getPriorityClass(t.priority)">
+                  {{ t.priority || 'Not set' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- ASSIGNEE — with user dropdown -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Assignee
+              </div>
+              <div class="meta-value" style="position:relative">
+                <!-- Display -->
+                <span class="avatar-chip" *ngIf="!isEditingAssignee" (click)="isEditingAssignee = true">
+                  <span class="avatar-circle" *ngIf="t.assignedTo">{{ getAssigneeInitials() }}</span>
+                  <span class="avatar-name" *ngIf="t.assignedTo">{{ getAssigneeName() }}</span>
+                  <span class="empty-value" *ngIf="!t.assignedTo">Click to assign</span>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+                <!-- Dropdown -->
+                <div class="user-dropdown" *ngIf="isEditingAssignee">
+                  <div class="user-dropdown-header">Assign to</div>
+                  <div *ngIf="isLoadingUsers" class="user-loading">Loading users...</div>
+                  <div *ngFor="let user of users"
+                    class="user-item"
+                    [class.user-selected]="user.id === t.assignedTo"
+                    (click)="assignTask(user.id)">
+                    <span class="user-avatar">{{ user.initials }}</span>
+                    <div class="user-info">
+                      <span class="user-name">{{ user.name }}</span>
+                      <span class="user-username">{{ user.role }}</span>
+                    </div>
+                    <svg *ngIf="user.id === t.assignedTo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div *ngIf="users.length === 0 && !isLoadingUsers" class="user-empty">No users found</div>
+                  <div class="dropdown-item cancel-item" (click)="isEditingAssignee = false">Cancel</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CREATED BY -->
+            <!-- <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Created By
+              </div>
+              <div class="meta-value">
+                <span class="avatar-chip">
+                  <span class="avatar-circle creator">{{ getInitials('User ' + t.createdBy) }}</span>
+                  <span class="avatar-name">User {{ t.createdBy }}</span>
+                </span>
+              </div>
+            </div> -->
+
+            <!-- CREATED BY — resolved from users list -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                </svg>
+                Created By
+              </div>
+              <div class="meta-value">
+                <span class="avatar-chip">
+                  <span class="avatar-circle creator">
+                    {{ getCreatedByInitials() }}
+                  </span>
+                  <span class="avatar-name">
+                    {{ getCreatedByName() }}
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <!-- TYPE -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Type
+              </div>
+              <div class="meta-value"><span class="type-chip">{{ t.type }}</span></div>
+            </div>
+
+            <!-- TASK ID -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                Task ID
+              </div>
+              <div class="meta-value"><span class="task-id-value">#{{ t.id }}</span></div>
+            </div>
+
+            <!-- UPDATED AT -->
+            <div class="meta-row">
+              <div class="meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.18-4.5"/></svg>
+                Last Updated
+              </div>
+              <div class="meta-value"><span class="date-value">{{ formatDate(t.updatedAt) }}</span></div>
+            </div>
+
+          </div>
+
+          <!-- ===== CREATE SUBTASK BUTTON ===== -->
+          <div class="create-subtask-bar">
+            <button class="create-subtask-btn" (click)="createSubtask()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Create Subtask
+            </button>
+          </div>
+
+          <!-- ===== SUBTASKS ===== -->
+          <div class="subtasks-section">
+            <h4 class="section-heading">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Subtasks
+              <span class="count-badge">{{ subtasks.length }}</span>
+            </h4>
+            <div class="subtask-list" *ngIf="!isLoadingSubtasks">
+              <div class="subtask-item"
+                *ngFor="let sub of subtasks"
+                (click)="openSubtask(sub)">
+                <span class="subtask-status-dot" [ngClass]="getStatusClass(sub.status)"></span>
+                <span class="subtask-title">{{ sub.title }}</span>
+                <span class="subtask-priority" [ngClass]="getPriorityClass(sub.priority)">{{ sub.priority }}</span>
+                <svg class="subtask-open-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="no-subtasks" *ngIf="subtasks.length === 0">No subtasks yet.</div>
+            </div>
+          </div>
+
+          <!-- ===== NESTED SUBTASK DETAIL PANEL ===== -->
+          <app-task-detail-panel
+            *ngIf="selectedSubtask"
+            [task]="selectedSubtask"
+            (closed)="closeSubtask()"
+            (taskUpdated)="onSubtaskUpdated($event)">
+          </app-task-detail-panel>
+
+        </div>
+      </div>
+
+      <!-- ========== DIVIDER ========== -->
+      <div class="panel-divider"></div>
+
+      <!-- ========== RIGHT: ACTIVITY ========== -->
+      <div class="panel-right">
+        <div class="activity-header">
+          <h3 class="activity-title">Activity</h3>
+        </div>
+
+        <div class="messages-scroll">
+          <div class="messages-loading" *ngIf="isLoadingMessages">
+            <div class="loading-spinner"></div>
+            <span>Loading activity...</span>
+          </div>
+          <div class="messages-list" *ngIf="!isLoadingMessages">
+            <div class="message-item" *ngFor="let msg of messages">
+              <div class="msg-avatar"><span>{{ msg.senderInitials }}</span></div>
+              <div class="msg-content">
+                <div class="msg-header">
+                  <span class="msg-sender">{{ msg.senderName || 'User ' + msg.senderId }}</span>
+                  <span class="msg-time">{{ formatDate(msg.createdAt) }}</span>
+                </div>
+                <p class="msg-text">{{ msg.message }}</p>
+                <div class="msg-actions">
+                  <button class="msg-action-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+                    Reply
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="no-messages" *ngIf="messages.length === 0">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <p>No activity yet. Be the first to comment!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-input-area">
+          <div class="comment-box">
+            <div class="comment-avatar"><span>Me</span></div>
+            <textarea class="comment-textarea" [(ngModel)]="newMessage"
+              (keydown)="onKeydown($event)"
+              placeholder="Write a comment... (Ctrl+Enter to send)" rows="1">
+            </textarea>
+          </div>
+          <div class="comment-footer">
+            <span class="comment-hint">Ctrl+Enter to send</span>
+            <button class="send-btn" [disabled]="!newMessage.trim() || isSendingMessage" (click)="sendMessage()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              {{ isSendingMessage ? 'Sending...' : 'Send' }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</ng-container>

@@ -1,0 +1,145 @@
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== TITLE ===== */
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+/* ===== HEADER ===== */
+.sub-header {
+    display: grid;
+    grid-template-columns:0.1fr 2fr 1fr 1fr 1fr 1fr 0.1fr;
+    gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;
+}
+
+/* ===== ROW ===== */
+.task-row {
+    display: grid;
+    grid-template-columns:0.1fr 2fr 1fr 1fr 1fr 1fr 0.1fr;
+    gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f3f4f6;
+    align-items: center;
+    position: relative;
+    /* important for popup */
+    font-size: 13px;
+}
+
+/* Hover effect */
+.task-row:hover {
+    background: #f9fafb;
+    cursor: pointer;
+}
+
+/* ===== TEXT STYLES ===== */
+.task-name {
+    max-width: 300px; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    color: #111827;
+}
+
+.assignee {
+    color: #6b7280;
+}
+
+.due-date {
+    color: #10b981;
+    font-weight: 500;
+}
+
+/* ===== PRIORITY COLORS ===== */
+.priority.low {
+    color: #16a34a;
+}
+
+.priority.medium {
+    color: #f59e0b;
+}
+
+.priority.high {
+    color: #ef4444;
+}
+
+.priority.urgent {
+    color: #9333ea;
+}
+
+/* ===== POPUP ===== */
+.show-popup {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    z-index: 10;
+    width: 200px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Show popup on hover */
+.task-row:hover .show-popup {
+    display: block;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty {
+    text-align: center;
+    padding: 15px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* ===== BUTTON ===== */
+.mini-add {
+    margin-top: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: none;
+    background: #6366f1;
+    color: white;
+    cursor: pointer;
+}
+
+.mini-add:hover {
+    background: #4f46e5;
+}
+
+.delete-icon {
+  color: #ef4444;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.delete-svg {
+  width: 18px;
+  height: 18px;
+  transition: 0.2s;
+}
+
+.delete-icon:hover {
+  color: #dc2626;
+  transform: scale(1.1);
+}

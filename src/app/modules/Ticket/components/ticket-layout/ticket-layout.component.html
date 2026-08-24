@@ -1,0 +1,161 @@
+<div class="ticket-layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <div class="sidebar">
+    <h2 class="logo">Ticket Module</h2>
+
+    <ul>
+
+      <!-- HOME -->
+      <li>
+        <a routerLink="dashboard" routerLinkActive="active">Home</a>
+      </li>
+
+      <!-- My Tasks -->
+      <li class="menu-item">
+
+        <div class="menu-title" (click)="toggleMyTasks(); goToTaskHeader()" style="cursor:pointer;">
+          My Tasks
+          <span class="arrow" [class.rotate]="showMyTasks">▶</span>
+        </div>
+
+        <ul class="submenu" *ngIf="showMyTasks">
+
+          <li class="menu-link">My Tasks Header</li>
+
+          <li (click)="goToStatusCard()" class="menu-link">
+            Assigned to Me
+          </li>
+
+          <li (click)="goToPersonalList()" class="menu-link">
+            Personal List
+          </li>
+
+          <li (click)="goToCompleted()" class="menu-link">
+            Completed
+          </li>
+
+        </ul>
+
+      </li>
+
+      <!-- TEAM -->
+      <li>
+        <a routerLink="teams" routerLinkActive="active">Team</a>
+      </li>
+
+      <!-- HELP -->
+      <li>
+        <a routerLink="help" routerLinkActive="active">Help</a>
+      </li>
+
+      <!-- NOTIFICATIONS -->
+      <li>
+        <a routerLink="notifications" routerLinkActive="active">Notifications</a>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="main-header">
+
+      <div class="left-section">
+        <h2 class="project-name">TechWa</h2>
+        <span class="module-name">Ticketing Module</span>
+      </div>
+
+      <!-- SEARCH BAR -->
+      <div class="center-section" #searchWrapper>
+        <div class="search-container">
+
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search by ticket ID or name..."
+              [(ngModel)]="searchQuery"
+              (input)="onSearchInput()"
+              (focus)="onSearchFocus()"
+            />
+
+            <!-- clear button -->
+            <button
+              *ngIf="searchQuery"
+              class="search-clear"
+              (click)="clearSearch()">
+              ✕
+            </button>
+
+            <!-- spinner -->
+            <span *ngIf="isSearching" class="search-spinner"></span>
+          </div>
+
+          <!-- DROPDOWN -->
+          <div class="search-dropdown" *ngIf="showDropdown">
+
+            <div *ngIf="searchResults.length === 0 && !isSearching"
+                 class="search-empty">
+              No results for "{{ searchQuery }}"
+            </div>
+
+            <button
+              *ngFor="let result of searchResults"
+              class="search-result-item"
+              (click)="selectResult(result)">
+
+              <div class="result-left">
+                <span class="result-id">#{{ result.id }}</span>
+                <span class="result-title">{{ result.title }}</span>
+                <span class="result-type" *ngIf="result.parentId">
+                  ↳ subtask
+                </span>
+              </div>
+
+              <div class="result-right">
+                <span class="result-badge" [ngClass]="getStatusClass(result.status)">
+                  {{ result.status }}
+                </span>
+              </div>
+
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="right-section">
+        <span>⚙️</span>
+        <div class="profile">
+          <img src="" alt="profile" width="30" height="30" />
+          <span>▼</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>
+
+<app-task-detail-panel
+  *ngIf="selectedTask"
+  [task]="selectedTask"
+  (closed)="closePanel()"
+  (taskUpdated)="onTaskUpdated($event)">
+</app-task-detail-panel>

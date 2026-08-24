@@ -1,0 +1,244 @@
+.dashboard-container {
+  background: #f4f6fa;
+  min-height: 30vh;
+  font-family: "Segoe UI", sans-serif;
+  padding: 30px 50px;
+  margin-top: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 35px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+
+  height: 170px;
+
+  display: grid;
+  grid-template-rows: 40px 48px 32px;
+  align-items: center;
+  text-align: center;
+
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card .material-icons {
+  font-size: 32px ;
+  color: #1a7ae8 !important; 
+}
+.card h3 {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.card .value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+}
+.card-count {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.activity-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.activity-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.activity-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.activity-card h3 .material-icons {
+  font-size: 20px;
+  color: #1a73e8;
+}
+
+.activity-card p,
+.activity-card ul {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.activity-card ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  width: 75%;
+  max-height: 80vh;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-body {
+ padding: 16px;
+  overflow-y: auto;
+  max-height: 50vh;
+}
+
+.modal-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modal-body th,
+.modal-body td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  text-align: left;
+}
+
+.modal-body th {
+  background: #f8f9fb;
+  font-weight: 600;
+}
+
+.loader {
+  text-align: center;
+  padding: 30px;
+  font-size: 15px;
+}
+
+.modal-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.modal-footer button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.modal-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .activity-section {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-box {
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 20px;
+  }
+
+  .card .value {
+    font-size: 20px;
+  }
+
+  .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card h3 {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card .value {
+  margin-top: 6px;
+  line-height: 1;
+}
+}

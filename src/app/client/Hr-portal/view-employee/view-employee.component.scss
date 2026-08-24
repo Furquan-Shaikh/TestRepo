@@ -1,0 +1,51 @@
+.employee-container {
+  margin-top: 20px;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.employee-table th {
+  background-color: #1976d2;
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+.employee-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.employee-table tr:hover {
+  background-color: #f5f5f5;
+}
+.employee-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+.employee-table th {
+  background-color: #1976d2;
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+.employee-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.employee-table tr:hover {
+  background-color: #f5f5f5;
+}

@@ -1,0 +1,46 @@
+
+<div class="hr-container">
+  <div class="hr-card">
+    <h2>HR Login</h2>
+
+    <div class="error-popup" *ngIf="errorMessage">
+      <span>{{ errorMessage }}</span>
+      <button type="button" class="close-popup-btn" (click)="closePopup()">&times;</button>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" >
+
+      <div class = "input-wrapper">
+      <input type="text" placeholder="Client ID" 
+          formControlName="clientCode"
+          maxlength="6"
+          [class.is-invalid]="loginForm.get('clientCode')?.invalid && loginForm.get('clientCode')?.touched" />
+        <div class="error-text" *ngIf="loginForm.get('clientCode')?.invalid && loginForm.get('clientCode')?.touched">
+          Client ID is required and must be 6 numeric digits only.
+        </div>
+      </div>
+
+      <div class="input-wrapper">
+        <input type="email" placeholder="Company Email" formControlName="email" 
+               [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" />
+        <div class="error-text" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required.</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email address (must contain &#64;).</span>
+        </div>
+      </div>
+
+      <div class="input-wrapper">
+        <input type="password" placeholder="Password" formControlName="password" 
+               [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" />
+        <div class="error-text" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          Password is required.
+        </div>
+      </div>
+
+      <button type="submit">Login</button>
+
+    </form>
+  </div>
+</div>
+
+ 

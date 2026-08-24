@@ -1,0 +1,39 @@
+<div class="attendance-zone" *ngIf="logs.length > 0; else emptyLogsTemplate">
+  <div class="attendance-list" role="list">
+    <article
+      class="attendance-item"
+      *ngFor="let log of logs; let i = index"
+      [class.attendance-item--late]="hasAnomaly(log, 'LATE_ARRIVAL')"
+      [class.attendance-item--missing]="hasAnomaly(log, 'MISSING_PUNCH_IN') || hasAnomaly(log, 'MISSING_PUNCH_OUT')"
+      [style.animationDelay.ms]="i * 60"
+      role="listitem"
+    >
+      <div class="attendance-date">
+        <strong>{{ log.date | date: 'dd' }}</strong>
+        <span>{{ log.date | date: 'MMM' }}</span>
+      </div>
+
+      <div class="attendance-main">
+        <div class="attendance-line">
+          <span>In: {{ log.punchInTime || '--:--' }}</span>
+          <span>Out: {{ log.punchOutTime || '--:--' }}</span>
+          <span>Total: {{ log.totalHours }}</span>
+        </div>
+
+        <div class="attendance-meta">
+          <span class="status-pill" [class.status-pill--present]="log.status === 'PRESENT'" [class.status-pill--absent]="log.status === 'ABSENT'" [class.status-pill--half-day]="log.status === 'HALF_DAY'">
+            {{ formatStatus(log.status) }}
+          </span>
+
+          <span class="anomaly-tag anomaly-tag--late" *ngIf="hasAnomaly(log, 'LATE_ARRIVAL')">Late Arrival</span>
+          <span class="anomaly-tag anomaly-tag--missing" *ngIf="hasAnomaly(log, 'MISSING_PUNCH_IN')">Missing Punch-In</span>
+          <span class="anomaly-tag anomaly-tag--missing" *ngIf="hasAnomaly(log, 'MISSING_PUNCH_OUT')">Missing Punch-Out</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<ng-template #emptyLogsTemplate>
+  <p class="empty-state">No attendance logs found for the selected month.</p>
+</ng-template>

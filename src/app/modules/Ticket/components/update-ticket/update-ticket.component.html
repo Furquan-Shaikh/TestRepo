@@ -1,0 +1,35 @@
+<div class="update-ticket-container">
+    <h2>Update Ticket</h2>
+    <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+      <label>Title:
+        <input type="text" formControlName="title">
+      </label>
+  
+      <label>Description:
+        <div #editorContainer class="quill-editor"></div>
+      </label>
+  
+      <label>Status:
+        <select formControlName="status">
+          <option value="TO_DO">TO_DO</option>
+          <option value="IN_PROGRESS">IN_PROGRESS</option>
+          <option value="IN_REVIEW">IN_REVIEW</option>
+          <option value="COMPLETE">COMPLETE</option>
+        </select>
+      </label>
+  
+      <label>Priority:
+        <select formControlName="priority">
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+      </label>
+  
+      <label>Assigned User ID:
+        <input type="text" formControlName="assignedUserId">
+      </label>
+  
+      <button type="submit" [disabled]="ticketForm.invalid">Update Ticket</button>
+    </form>
+  </div>

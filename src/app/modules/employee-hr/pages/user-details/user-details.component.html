@@ -1,0 +1,174 @@
+<section class="employee-profile-page">
+  <header class="profile-header">
+    <div>
+      <h2>User Details</h2>
+      <p>Saved profile data fetched from the backend on port 8088.</p>
+    </div>
+
+    <button type="button" class="edit-btn" (click)="loadUserDetails()">
+      Refresh
+    </button>
+  </header>
+
+  <p class="loading-text" *ngIf="isLoading">Loading user details...</p>
+  <div class="error-list" *ngIf="!isLoading && loadErrors.length">
+    <p *ngFor="let error of loadErrors">Could not load: {{ error }}</p>
+  </div>
+  <p class="empty-state" *ngIf="!isLoading && !hasAnyData">
+    No user details found yet. Add data from Add User Profile first.
+  </p>
+
+  <div class="grid-container" *ngIf="!isLoading && hasAnyData">
+    <article class="card personal-info">
+      <header><h3>Personal Information</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label>First Name</label>
+          <input
+            [value]="personal?.firstName || profile?.firstName || '-'"
+            readonly
+          />
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input
+            [value]="personal?.lastName || profile?.lastName || '-'"
+            readonly
+          />
+        </div>
+        <div class="field">
+          <label>Designation</label>
+          <input
+            [value]="personal?.designation || profile?.designation || '-'"
+            readonly
+          />
+        </div>
+        <div class="field">
+          <label>Date of Birth</label>
+          <input [value]="personal?.dateOfBirth || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <input [value]="personal?.gender || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Marital Status</label>
+          <input [value]="personal?.maritalStatus || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input [value]="personal?.phone || '-'" readonly />
+        </div>
+        <div class="field field-span-2">
+          <label>Email</label>
+          <input [value]="personal?.email || profile?.email || '-'" readonly />
+        </div>
+      </div>
+    </article>
+
+    <article class="card address-info">
+      <header><h3>Address Information</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label>Address Line 1</label>
+          <input [value]="address?.line1 || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Address Line 2</label>
+          <input [value]="address?.line2 || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>City / District</label>
+          <input [value]="address?.city || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>State</label>
+          <input [value]="address?.state || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Country</label>
+          <input [value]="address?.country || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Postal Code</label>
+          <input [value]="address?.postalCode || '-'" readonly />
+        </div>
+      </div>
+    </article>
+
+    <article class="card emergency-contacts">
+      <header><h3>Emergency Contact</h3></header>
+      <p class="empty-emergency-message" *ngIf="!primaryEmergencyContact">
+        No emergency contact available.
+      </p>
+
+      <div class="contact-entry" *ngIf="primaryEmergencyContact as contact">
+        <div class="field-grid">
+          <div class="field">
+            <label>Relationship</label>
+            <input [value]="contact.relation || '-'" readonly />
+          </div>
+          <div class="field">
+            <label>Name</label>
+            <input [value]="contact.name || '-'" readonly />
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input [value]="contact.phone || '-'" readonly />
+          </div>
+          <div class="field">
+            <label>Alternate Phone</label>
+            <input [value]="contact.alternatePhone || '-'" readonly />
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card education">
+      <header><h3>Educational Details</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label>Highest Qualification</label>
+          <input
+            [value]="primaryEducation?.highestQualification || '-'"
+            readonly
+          />
+        </div>
+        <div class="field">
+          <label>Specialization</label>
+          <input [value]="primaryEducation?.specialization || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>University</label>
+          <input [value]="primaryEducation?.university || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Graduation Year</label>
+          <input [value]="primaryEducation?.passedOutYear || '-'" readonly />
+        </div>
+      </div>
+    </article>
+
+    <article class="card career">
+      <header><h3>Career Details</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label>Skills</label>
+          <input [value]="career?.skills?.join(', ') || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Certifications</label>
+          <input [value]="career?.certifications || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>LinkedIn</label>
+          <input [value]="career?.linkedInUrl || '-'" readonly />
+        </div>
+        <div class="field">
+          <label>Resume URL</label>
+          <input [value]="career?.resumeUrl || '-'" readonly />
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,236 @@
+:host {
+  display: block;
+}
+
+.user-profile-page {
+  --card-bg: #ffffff;
+  --card-border: #dce8f7;
+  --title: #0f2942;
+  --text: #3c536e;
+  --muted: #6b7e95;
+  --primary: #0069c2;
+  --primary-hover: #00549c;
+  --shadow: 0 10px 28px rgba(16, 37, 63, 0.08);
+
+  border-radius: 18px;
+  padding: 1.1rem;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    color: var(--title);
+    font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+.view-btn,
+.secondary-btn,
+.remove-btn,
+.save-btn {
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 160ms ease;
+}
+
+.view-btn,
+.save-btn {
+  background: var(--primary);
+  color: #fff;
+
+  &:hover {
+    background: var(--primary-hover);
+  }
+}
+
+.secondary-btn,
+.remove-btn {
+  background: #f3f7fd;
+  color: #37516f;
+  border-color: #d0deed;
+
+  &:hover {
+    background: #e9f1fb;
+  }
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.9rem;
+
+  .personal-info,
+  .education {
+    grid-column: span 6;
+  }
+
+  .address-info,
+  .career {
+    grid-column: span 6;
+  }
+
+  .emergency-contacts {
+    grid-column: span 12;
+  }
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #2f80ed, #26b7a8);
+    opacity: 0.75;
+  }
+
+  header {
+    margin-bottom: 0.85rem;
+
+    h3 {
+      margin: 0;
+      color: var(--title);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+  }
+}
+
+.emergency-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.35rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.38rem;
+  margin-bottom: 0.72rem;
+
+  label {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  input,
+  select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 2.35rem;
+    border: 1px solid #ccdaeb;
+    border-radius: 10px;
+    background: #f8fbff;
+    color: var(--text);
+    padding: 0.5rem 0.7rem;
+    font-size: 0.92rem;
+
+    &:focus {
+      outline: none;
+      border-color: #68a9e3;
+      box-shadow: 0 0 0 3px rgba(78, 156, 230, 0.14);
+      background: #fff;
+    }
+  }
+
+  select {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #6e86a1 50%),
+      linear-gradient(135deg, #6e86a1 50%, transparent 50%);
+    background-position:
+      calc(100% - 16px) calc(50% - 2px),
+      calc(100% - 11px) calc(50% - 2px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2rem;
+  }
+}
+
+.field-span-2 {
+  grid-column: span 2;
+}
+
+.contact-entry {
+  border: 1px dashed #c6d8eb;
+  border-radius: 10px;
+  padding: 0.85rem;
+  margin-bottom: 0.7rem;
+  background: #fafdff;
+}
+
+.card-actions,
+.inline-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.card-actions {
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 1024px) {
+  .grid-container {
+    .personal-info,
+    .education,
+    .address-info,
+    .career,
+    .emergency-contacts {
+      grid-column: span 12;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .user-profile-page {
+    border-radius: 14px;
+    padding: 0.82rem;
+  }
+
+  .profile-header,
+  .emergency-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-span-2 {
+    grid-column: auto;
+  }
+}

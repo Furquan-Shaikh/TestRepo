@@ -1,0 +1,88 @@
+<div class="layout">
+
+  <!-- 🔹 SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      StartAhb
+    </div>
+
+    <nav>
+      <a routerLink="/hr-portal"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact:true}">
+        🏠 Dashboard
+      </a>
+
+      <a routerLink="add-employee"
+         routerLinkActive="active">
+        ➕ Add Employee
+      </a>
+
+      <a routerLink="view-employees"
+         routerLinkActive="active">
+        👥 View Employees
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 🔹 MAIN CONTENT -->
+  <div class="main">
+
+    <!-- 🔹 TOP NAVBAR -->
+    <header class="topbar">
+      <h2>HR Portal</h2>
+    </header>
+
+    <!-- 🔹 DASHBOARD -->
+    <div *ngIf="!isChildRouteActive()" class="dashboard">
+
+      <!-- ✅ STATS CARDS -->
+      <div class="stats-container">
+
+        <div class="stats-card">
+          <h3>Total Employees</h3>
+          <p>{{ totalEmployees }}</p>
+        </div>
+
+        <div class="stats-card">
+          <h3>Active</h3>
+          <p>{{ activeEmployees }}</p>
+        </div>
+
+        <div class="stats-card">
+          <h3>Inactive</h3>
+          <p>{{ inactiveEmployees }}</p>
+        </div>
+
+        <div class="stats-card">
+          <h3>Departments</h3>
+          <p>{{ departmentCount }}</p>
+        </div>
+
+      </div>
+
+      <!-- ✅ CHARTS SECTION -->
+      <div class="charts-section">
+
+        <div class="chart-card">
+          <h4>Department Distribution</h4>
+          <canvas id="departmentChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h4>Employee Status</h4>
+          <canvas id="employeeChart"></canvas>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 🔹 CHILD ROUTES -->
+    <div *ngIf="isChildRouteActive()" class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

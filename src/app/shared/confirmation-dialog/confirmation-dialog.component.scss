@@ -1,0 +1,81 @@
+:host {
+	display: block;
+}
+
+:host ::ng-deep .mat-mdc-dialog-surface {
+	border-radius: 14px;
+	border: 1px solid #d7e6f6;
+	background: linear-gradient(165deg, #f7fbff 0%, #f3f8ff 100%);
+	box-shadow: 0 14px 36px rgba(14, 37, 61, 0.18);
+	padding: 0;
+}
+
+h2[mat-dialog-title] {
+	margin: 0;
+	padding: 1rem 1rem 0.45rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #102a43;
+	letter-spacing: 0.01em;
+}
+
+mat-dialog-content {
+	margin: 0;
+	padding: 0 1rem 0.85rem;
+
+	p {
+		margin: 0;
+		color: #4b6179;
+		font-size: 0.95rem;
+		line-height: 1.45;
+	}
+}
+
+mat-dialog-actions {
+	margin: 0;
+	padding: 0.75rem 1rem 1rem;
+	border-top: 1px solid #dce9f8;
+	gap: 0.55rem;
+
+	button[mat-button] {
+		min-width: 116px;
+		border-radius: 10px;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		transition: transform 140ms ease, box-shadow 160ms ease, background-color 160ms ease;
+
+		&:hover {
+			transform: translateY(-1px);
+		}
+	}
+
+	button[mat-button]:first-child {
+		color: #2f4b67;
+		background: #edf4fd;
+		border: 1px solid #c7dcf3;
+
+		&:hover {
+			background: #e2eefc;
+		}
+	}
+
+	button[mat-button]:last-child {
+		color: #fff;
+		background: linear-gradient(135deg, #0069c2, #00539b);
+		border: 1px solid #0a5ca2;
+		box-shadow: 0 8px 18px rgba(0, 86, 158, 0.24);
+
+		&:hover {
+			background: linear-gradient(135deg, #005ba7, #004a89);
+			box-shadow: 0 10px 20px rgba(0, 86, 158, 0.28);
+		}
+	}
+}
+
+@media (max-width: 560px) {
+	mat-dialog-actions {
+		button[mat-button] {
+			min-width: 96px;
+		}
+	}
+}

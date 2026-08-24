@@ -1,0 +1,15 @@
+{
+    "/api": {
+      "target": "http://localhost:8888",
+      "changeOrigin": true,
+      "secure": false,
+      "logLevel": "debug"
+    },
+    "/crm-api": {
+      "target": "http://localhost:8080",
+      "changeOrigin": true,
+      "secure": false,
+      "logLevel": "debug"
+    }
+  }
+  

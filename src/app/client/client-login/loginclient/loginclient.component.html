@@ -1,0 +1,50 @@
+<form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+   <div class="error-popup" *ngIf="message">
+      <span>{{ message }}</span>
+      <button type="button" class="close-popup-btn" (click)="closePopup()">&times;</button>
+    </div>
+
+  <!-- Email -->
+  <div class="form-group">
+    <label>Email *</label>
+    <input type="email"
+           formControlName="email"
+           placeholder="Enter Email"
+           [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" />
+    <small *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+      Valid email required
+    </small>
+  </div>
+
+  <!-- Client Code -->
+  <div class="form-group">
+    <label>Client Code *</label>
+    <input type="text"
+           maxlength="6"
+           formControlName="clientCode"
+           placeholder="Enter Client Code"
+           [class.is-invalid]="loginForm.get('clientCode')?.invalid && loginForm.get('clientCode')?.touched" />
+
+    <small *ngIf="loginForm.get('clientCode')?.invalid && loginForm.get('clientCode')?.touched">
+      Client Code is required and must be 6 digit numeric value only.
+    </small>
+  </div>
+
+  <!-- Password -->
+  <div class="form-group">
+    <label>Password *</label>
+    <input type="password"
+           formControlName="password"
+           placeholder="Enter Password"
+          [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" />
+    <small *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+      Minimum 6 characters required
+    </small>
+  </div>
+
+  <button type="submit" class="login-btn">
+    Login
+  </button>
+
+</form>

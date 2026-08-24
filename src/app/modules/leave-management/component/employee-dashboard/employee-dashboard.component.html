@@ -1,0 +1,140 @@
+<div class="dashboard-container">
+
+  <div class="cards-grid">
+
+    <div class="card" (click)="openCard('TOTAL')">
+      <span class="material-icons icon">calendar_month</span>
+      <h3>Total Leave Requests</h3>
+      <p class="value">{{ totalLeaves }}</p>
+    </div>
+
+    <div class="card" (click)="openCard('PENDING')">
+      <span class="material-icons icon">pending_actions</span>
+      <h3>Pending</h3>
+      <p class="value">{{ pendingLeaves }}</p>
+    </div>
+
+    <div class="card" (click)="openCard('APPROVED')">
+      <span class="material-icons icon">check_circle</span>
+      <h3>Approved</h3>
+      <p class="value">{{ approvedLeaves }}</p>
+    </div>
+
+    <div class="card" (click)="openCard('REJECTED')">
+      <span class="material-icons icon">cancel</span>
+      <h3>Rejected</h3>
+      <p class="value">{{ rejectedLeaves }}</p>
+    </div>
+
+    <div class="card" (click)="openCard('UPCOMING')">
+      <span class="material-icons icon">event_available</span>
+      <h3>Upcoming Leave</h3>
+      <p class="value">{{ upcomingCount }}</p>
+    </div>
+
+    <div class="card" (click)="openCard('RECENT')">
+      <span class="material-icons icon">history</span>
+      <h3>Recent Leaves</h3>
+      <p class="value">{{ recentLeaves.length }}</p>
+    </div>
+
+    <div class="card" (click)="openCard('DAYS')">
+      <span class="material-icons icon">timelapse</span>
+      <h3>Total Days Taken</h3>
+      <p class="value">{{ totalDaysTaken }}</p>
+    </div>
+
+    <div class="card" *ngIf="isManager" (click)="openCard('TEAM_PENDING')">
+      <span class="material-icons icon">supervisor_account</span>
+      <h3>Team Pending Approvals</h3>
+      <p class="value">{{ teamPendingCount }}</p>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="activity-section">
+
+  <div class="activity-card">
+    <h3>
+      <span class="material-icons">schedule</span>
+      Pending Approvals
+    </h3>
+    <p *ngIf="!pendingApprovals.length">No pending approvals at the moment.</p>
+
+<ul *ngIf="pendingApprovals.length; else noPending">
+  <li *ngFor="let p of pendingApprovals">
+    {{ p.leaveType }} ({{ p.start }} → {{ p.end }})
+  </li>
+</ul>
+
+<ng-template #noPending>
+  <p>No pending approvals at the moment.</p>
+</ng-template>
+
+  </div>
+
+  <div class="activity-card">
+    <h3>
+      <span class="material-icons">history</span>
+      Recent Activity
+    </h3>
+    <ul>
+     <ul>
+  <li *ngFor="let a of recentActivity">
+    {{ a }}
+  </li>
+</ul>
+    </ul>
+  </div>
+
+</div>
+
+<div class="modal-backdrop" *ngIf="showModal">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h3>{{ modalTitle }}</h3>
+      <button class="close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div *ngIf="loading" class="loader">
+        Loading...
+      </div>
+
+      <table *ngIf="!loading && modalData.length">
+        <thead>
+          <tr>
+            <th>Leave Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of paginatedData">
+            <td>{{ l.leave_type || l.leaveType }}</td>
+            <td>{{ (l.start_date || l.startDate) | date }}</td>
+            <td>{{ (l.end_date || l.endDate) | date }}</td>
+            <td>{{ l.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!loading && !modalData.length">
+        No records found
+      </p>
+
+    </div>
+
+    <div class="modal-footer">
+      <button (click)="prevPage()" [disabled]="page === 1">Prev</button>
+      <span>Page {{ page }}</span>
+      <button (click)="nextPage()" [disabled]="endIndex >= modalData.length">Next</button>
+    </div>
+
+  </div>

@@ -1,0 +1,52 @@
+<section class="hr-home-page">
+  <header class="home-header">
+    <h2>Employee Home</h2>
+    <p>Quick highlights from your HR profile and attendance.</p>
+  </header>
+
+  <section class="preview-banner" *ngIf="!isLoading && isUsingPreviewData">
+    <p>Showing preview highlights because backend is currently unavailable.</p>
+    <button type="button" (click)="retryLoadHighlights()">Try Live Data</button>
+  </section>
+
+  <div class="highlight-grid" *ngIf="!isLoading; else loadingTemplate">
+    <article class="highlight-card">
+      <p class="label">Employee Name</p>
+      <h3>{{ employeeName }}</h3>
+    </article>
+
+    <article class="highlight-card">
+      <p class="label">Designation</p>
+      <h3>{{ designation }}</h3>
+    </article>
+
+    <article class="highlight-card">
+      <p class="label">Employee ID</p>
+      <h3>{{ employeeId }}</h3>
+    </article>
+
+    <article class="highlight-card">
+      <p class="label">Available Leaves</p>
+      <h3>{{ availableLeaves }}</h3>
+    </article>
+
+    <article class="highlight-card">
+      <p class="label">Present Days</p>
+      <h3>{{ presentDays }}</h3>
+    </article>
+
+    <article class="highlight-card">
+      <p class="label">Work From Home Days</p>
+      <h3>{{ wfhDays }}</h3>
+    </article>
+
+    <article class="highlight-card">
+      <p class="label">On-Time %</p>
+      <h3>{{ onTimePercentage }}%</h3>
+    </article>
+  </div>
+
+  <ng-template #loadingTemplate>
+    <p class="loading-text">Loading highlights...</p>
+  </ng-template>
+</section>

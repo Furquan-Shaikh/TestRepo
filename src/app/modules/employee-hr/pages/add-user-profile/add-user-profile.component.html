@@ -1,0 +1,235 @@
+<section class="user-profile-page">
+  <header class="profile-header">
+    <div>
+      <h2>Add User Profile</h2>
+      <p>
+        Enter profile details section by section, then open Get User Details to
+        review the saved data.
+      </p>
+    </div>
+
+    <button type="button" class="view-btn" (click)="viewUserDetails()">
+      Get User Details
+    </button>
+  </header>
+
+  <div class="grid-container">
+    <article class="card personal-info" [formGroup]="personalForm">
+      <header><h3>Personal Information</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input id="firstName" formControlName="firstName" />
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" formControlName="lastName" />
+        </div>
+        <div class="field">
+          <label for="dateOfBirth">Date of Birth</label>
+          <input id="dateOfBirth" type="date" formControlName="dateOfBirth" />
+        </div>
+        <div class="field">
+          <label for="designation">Designation</label>
+          <select id="designation" formControlName="designation">
+            <option value="DEVELOPER">DEVELOPER</option>
+            <option value="MANAGER">MANAGER</option>
+            <option value="HR">HR</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender" formControlName="gender">
+            <option value="MALE">MALE</option>
+            <option value="FEMALE">FEMALE</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="maritalStatus">Marital Status</label>
+          <select id="maritalStatus" formControlName="maritalStatus">
+            <option value="SINGLE">SINGLE</option>
+            <option value="MARRIED">MARRIED</option>
+            <option value="DIVORCED">DIVORCED</option>
+            <option value="WIDOWED">WIDOWED</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" formControlName="phone" />
+        </div>
+        <div class="field field-span-2">
+          <label for="email">Email</label>
+          <input id="email" formControlName="email" />
+        </div>
+      </div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="save-btn"
+          [disabled]="savingState.personal"
+          (click)="savePersonal()"
+        >
+          Add
+        </button>
+      </div>
+    </article>
+
+    <article class="card address-info" [formGroup]="addressForm">
+      <header><h3>Address Information</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label for="line1">Address Line 1</label>
+          <input id="line1" formControlName="line1" />
+        </div>
+        <div class="field">
+          <label for="line2">Address Line 2</label>
+          <input id="line2" formControlName="line2" />
+        </div>
+        <div class="field">
+          <label for="city">City / District</label>
+          <input id="city" formControlName="city" />
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <input id="state" formControlName="state" />
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <input id="country" formControlName="country" />
+        </div>
+        <div class="field">
+          <label for="postalCode">Postal Code</label>
+          <input id="postalCode" formControlName="postalCode" />
+        </div>
+      </div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="save-btn"
+          [disabled]="savingState.address"
+          (click)="saveAddress()"
+        >
+          Add
+        </button>
+      </div>
+    </article>
+
+    <article class="card emergency-contacts" [formGroup]="emergencyForm">
+      <header>
+        <h3>Emergency Contact</h3>
+      </header>
+
+      <div class="contact-entry">
+        <div class="field-grid">
+          <div class="field">
+            <label for="emergencyRelation">Relationship</label>
+            <input id="emergencyRelation" formControlName="relation" />
+          </div>
+          <div class="field">
+            <label for="emergencyName">Name</label>
+            <input id="emergencyName" formControlName="name" />
+          </div>
+          <div class="field">
+            <label for="emergencyPhone">Phone</label>
+            <input id="emergencyPhone" formControlName="phone" />
+          </div>
+          <div class="field">
+            <label for="emergencyAlternatePhone">Alternate Phone</label>
+            <input
+              id="emergencyAlternatePhone"
+              formControlName="alternatePhone"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button
+          type="button"
+          class="save-btn"
+          [disabled]="savingState.emergency"
+          (click)="saveEmergency()"
+        >
+          Add
+        </button>
+      </div>
+    </article>
+
+    <article class="card education" [formGroup]="educationForm">
+      <header><h3>Educational Details</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label for="highestQualification">Highest Qualification</label>
+          <input
+            id="highestQualification"
+            formControlName="highestQualification"
+          />
+        </div>
+        <div class="field">
+          <label for="specialization">Specialization</label>
+          <input id="specialization" formControlName="specialization" />
+        </div>
+        <div class="field">
+          <label for="university">University</label>
+          <input id="university" formControlName="university" />
+        </div>
+        <div class="field">
+          <label for="passedOutYear">Graduation Year</label>
+          <input
+            id="passedOutYear"
+            type="number"
+            formControlName="passedOutYear"
+          />
+        </div>
+      </div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="save-btn"
+          [disabled]="savingState.education"
+          (click)="saveEducation()"
+        >
+          Add
+        </button>
+      </div>
+    </article>
+
+    <article class="card career" [formGroup]="careerForm">
+      <header><h3>Career Details</h3></header>
+      <div class="field-grid">
+        <div class="field">
+          <label for="skills">Skills</label>
+          <input
+            id="skills"
+            formControlName="skills"
+            placeholder="Angular, Java, Spring Boot"
+          />
+        </div>
+        <div class="field">
+          <label for="certifications">Certifications</label>
+          <input id="certifications" formControlName="certifications" />
+        </div>
+        <div class="field">
+          <label for="linkedInUrl">LinkedIn</label>
+          <input id="linkedInUrl" formControlName="linkedInUrl" />
+        </div>
+        <div class="field">
+          <label for="resumeUrl">Resume URL</label>
+          <input id="resumeUrl" formControlName="resumeUrl" />
+        </div>
+      </div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="save-btn"
+          [disabled]="savingState.career"
+          (click)="saveCareer()"
+        >
+          Add
+        </button>
+      </div>
+    </article>
+  </div>
+</section>

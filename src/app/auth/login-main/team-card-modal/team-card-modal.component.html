@@ -1,0 +1,70 @@
+<div class="team-card-modal">
+  <div class="card-wrapper">
+    <button class="close-icon-btn" (click)="close()">
+      <i class="material-icons">close</i>
+    </button>
+    <div class="card-header">
+      <img [src]="data.person.imageSrc" [alt]="data.person.name" class="profile-image">
+      <div class="header-gradient"></div>
+    </div>
+    <div class="card-body">
+      <div class="person-info">
+        <div class="person-details">
+          <h2 class="person-name">Name : {{ data.person.name }}</h2>
+          <p class="person-role">Designation : {{ data.person.role }}</p>
+        </div>
+        <div class="calendar-container">
+          <mat-form-field appearance="fill">
+            <input matInput [matDatepicker]="picker" [max]="today" readonly style="display: none;" (dateChange)="onDateSelected($event)">
+            <mat-datepicker-toggle matIcon="calendar_today" [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker (selectedChange)="onDateSelected($event)"></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="person-description">
+        <textarea
+          [(ngModel)]="currentDescription" 
+          [readonly]="isViewingHistory || isDescriptionSubmittedToday || isCalendarMode"
+          [placeholder]="(isCalendarMode && currentStackIndex === -1) ? '' : 'Enter description...'"
+          [class.has-content]="currentDescription.trim().length > 0 || isDescriptionSubmittedToday"
+          class="description-input" [required]="true"></textarea>
+      </div>
+      <div class="like-section">
+        <button class="like-btn" (click)="toggleLike()" [class.liked]="isLiked" [disabled]="isViewingHistory || isCalendarMode">
+          <i class="material-icons">{{ isLiked ? 'favorite' : 'favorite_border' }}</i>
+          <span class="like-count">{{ isCalendarMode ? entryLikeCount : likeCount }}</span>
+        </button>
+      </div>
+      <div class="action-buttons">
+        <!-- previous button: show text when user is entering a new description, otherwise arrow -->
+        <button
+          class="previous-btn"
+          (click)="showPreviousDescription()"
+          
+        >
+          <ng-container *ngIf="canEnterDescription; else prevArrow">Previous</ng-container>
+          <ng-template #prevArrow>
+            <mat-icon>chevron_left</mat-icon>
+          </ng-template>
+        </button>
+
+        <!-- next arrow only shown when viewing history or when a calendar date is selected -->
+        <button
+          class="next-btn"
+          (click)="showNextDescription()"
+          *ngIf="isViewingHistory || isCalendarMode"
+          
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <!-- submit button appears when entering description -->
+        <button
+          class="submit-btn"
+          (click)="submitDescription()"
+          *ngIf="canEnterDescription"
+        >Submit</button>
+      </div>
+    </div>
+  </div>
+</div>

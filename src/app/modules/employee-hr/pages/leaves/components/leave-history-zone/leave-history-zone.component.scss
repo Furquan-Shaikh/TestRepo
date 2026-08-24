@@ -1,0 +1,142 @@
+:host {
+  display: block;
+}
+
+.history-zone {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid #dbe4f1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.history-table thead {
+  background: #f2f6fc;
+}
+
+.history-table th,
+.history-table td {
+  text-align: left;
+  padding: 0.62rem 0.7rem;
+  border-bottom: 1px solid #e6ecf6;
+  color: #3e4f66;
+  font-size: 0.82rem;
+}
+
+.history-table th {
+  color: #2b3e5b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.history-table tbody tr {
+  animation: fadeInUp 0.45s ease both;
+}
+
+.history-table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.reason-col {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-approved {
+  background: #e8f7ee;
+  color: #1f7f4e;
+}
+
+.badge-pending {
+  background: #fff3da;
+  color: #9c6900;
+}
+
+.badge-rejected {
+  background: #ffe7e7;
+  color: #aa3535;
+}
+
+.badge-cancelled {
+  background: #eceff4;
+  color: #4b5565;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.pagination-text {
+  margin: 0;
+  color: #5f6f85;
+  font-size: 0.78rem;
+}
+
+.pagination-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.page-btn {
+  border: 1px solid #c3d2e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2d4465;
+  padding: 0.32rem 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  margin: 0.4rem 0 0;
+  color: #6b788a;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .table-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

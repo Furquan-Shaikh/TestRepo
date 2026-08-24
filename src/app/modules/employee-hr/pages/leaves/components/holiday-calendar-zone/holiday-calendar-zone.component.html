@@ -1,0 +1,26 @@
+<div class="holiday-zone" *ngIf="sortedHolidays.length > 0; else noHolidayTemplate">
+  <article
+    class="holiday-item"
+    *ngFor="let holiday of sortedHolidays; let i = index"
+    [class.holiday-item--next]="isNextHoliday(i)"
+    [style.animationDelay.ms]="i * 70"
+  >
+    <div class="holiday-date">
+      <strong>{{ holiday.date | date: 'dd' }}</strong>
+      <span>{{ holiday.date | date: 'MMM' }}</span>
+    </div>
+
+    <div class="holiday-details">
+      <p class="holiday-name">{{ holiday.holidayName }}</p>
+      <p class="holiday-meta">{{ holiday.day }} | {{ holiday.date | date: 'EEE, d MMM y' }}</p>
+    </div>
+
+    <span class="holiday-kind" [class.holiday-kind--restricted]="holiday.kind === 'RESTRICTED'">
+      {{ holiday.kind }}
+    </span>
+  </article>
+</div>
+
+<ng-template #noHolidayTemplate>
+  <p class="empty-state">No upcoming holidays found.</p>
+</ng-template>

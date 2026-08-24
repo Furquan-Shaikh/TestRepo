@@ -1,0 +1,281 @@
+// ==========================
+// Variables
+// ==========================
+$primary: #4e73df;
+$secondary: #1cc88a;
+$danger: #e74a3b;
+$text-dark: #2e3a59;
+$text-light: #6c757d;
+$bg-light: #f8f9fc;
+
+// ==========================
+// Page Container
+// ==========================
+.container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", sans-serif;
+}
+
+// ==========================
+// Header
+// ==========================
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: $text-dark;
+  }
+}
+
+// ==========================
+// Form Groups
+// ==========================
+form {
+  .form-group {
+    margin-bottom: 22px;
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: $text-dark;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #d1d3e2;
+      background: $bg-light;
+      font-size: 14px;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $primary;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+      }
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    small {
+      color: $danger;
+      font-size: 12px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    p {
+      font-size: 12px;
+      margin-top: 6px;
+      color: $text-light;
+    }
+  }
+
+  // ======================
+  // Mobile Field
+  // ======================
+  .mobile-group {
+    .mobile-wrapper {
+      display: flex;
+      gap: 10px;
+
+      select {
+        width: 30%;
+      }
+
+      input {
+        width: 70%;
+      }
+    }
+  }
+
+  // ======================
+  // File Input
+  // ======================
+  input[type="file"] {
+    background: #fff;
+    padding: 10px;
+    border: 1px dashed #ced4da;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $primary;
+    }
+  }
+
+  // ======================
+  // Buttons
+  // ======================
+  .buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(90deg, #6f42c1, $primary);
+      color: white;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      }
+
+      &:disabled {
+        background: #c3c3c3;
+        cursor: not-allowed;
+      }
+    }
+
+    .cancel {
+      background: #f1f3f9;
+      color: $text-dark;
+      border: 1px solid #d1d3e2;
+
+      &:hover {
+        background: #e2e6f5;
+      }
+    }
+  }
+}
+
+// ==========================
+// Responsive
+// ==========================
+@media (max-width: 768px) {
+  .container {
+    padding: 25px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+
+  .success-card {
+    background: #ffffff;
+    width: 500px;
+    height: 300px; 
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    animation: slideIn 0.3s ease-out forwards;
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      font-weight: bold;
+      color: #a0aec0;
+      cursor: pointer;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $danger;
+      }
+    }
+
+    .card-header {
+      position: absolute;
+      top: 40px;
+      width: 100%;
+      text-align: center;
+
+      h5 {
+        font-size: 20px;
+        color: $text-dark;
+        margin: 0;
+        font-weight: 700;
+      }
+    }
+
+    .client-id-box {
+      width: 80%;
+      text-align: center;
+      margin-top: 40px; 
+
+      label {
+        display: block;
+        font-size: 14px;
+        color: $text-light;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: $primary;
+        background: $bg-light;
+        border: 2px dashed #d1d3e2;
+        padding: 15px;
+        border-radius: 8px;
+        cursor: default;
+        outline: none;
+        letter-spacing: 2px;
+      }
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

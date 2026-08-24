@@ -1,0 +1,37 @@
+<div class="balance-zone-grid" *ngIf="balances.length > 0; else noDataTemplate">
+  <article class="balance-metric-card" *ngFor="let balance of balances; let index = index" [style.animationDelay.ms]="index * 70">
+    <header class="balance-metric-head">
+      <h4>{{ balance.leaveType }} Leave</h4>
+      <span class="leave-chip">{{ getConsumedPercent(balance) }}% used</span>
+    </header>
+
+    <div class="metric-content">
+      <div class="progress-ring" [style.background]="getRingGradient(balance)">
+        <div class="ring-inner">{{ balance.available }}</div>
+      </div>
+
+      <div class="metric-list">
+        <div class="metric-item">
+          <span>Total Allocated</span>
+          <strong>{{ balance.allocated }}</strong>
+        </div>
+        <div class="metric-item">
+          <span>Used</span>
+          <strong>{{ balance.used }}</strong>
+        </div>
+        <div class="metric-item metric-item--available">
+          <span>Available</span>
+          <strong>{{ balance.available }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-track" role="img" aria-label="Leave usage progress">
+      <div class="progress-fill" [style.width.%]="getConsumedPercent(balance)"></div>
+    </div>
+  </article>
+</div>
+
+<ng-template #noDataTemplate>
+  <p class="empty-state">No leave balance data available.</p>
+</ng-template>

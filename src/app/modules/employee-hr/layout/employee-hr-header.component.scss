@@ -1,0 +1,29 @@
+.employee-hr-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.menu-button {
+  display: none;
+}
+
+.header-title-group h1 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.header-title-group p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 992px) {
+  .menu-button {
+    display: inline-block;
+  }
+}

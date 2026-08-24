@@ -1,0 +1,146 @@
+:host {
+  display: block;
+}
+
+.attendance-zone {
+  border: 1px solid #dbe4f1;
+  border-radius: 8px;
+  background: #f9fbff;
+}
+
+.attendance-list {
+  max-height: 360px;
+  overflow: auto;
+  padding: 0.55rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.attendance-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0.7rem;
+  border: 1px solid #d8e1ee;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 0.6rem;
+  animation: fadeInUp 0.45s ease both;
+}
+
+.attendance-item--late {
+  border-left: 4px solid #f0b429;
+}
+
+.attendance-item--missing {
+  border-left: 4px solid #d64545;
+}
+
+.attendance-date {
+  border-radius: 8px;
+  background: #edf3ff;
+  padding: 0.38rem 0.28rem;
+  display: grid;
+  justify-items: center;
+}
+
+.attendance-date strong {
+  font-size: 1rem;
+  color: #2f4870;
+  line-height: 1;
+}
+
+.attendance-date span {
+  margin-top: 0.2rem;
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  color: #647797;
+}
+
+.attendance-main {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.attendance-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  color: #415774;
+  font-size: 0.82rem;
+}
+
+.attendance-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.status-pill {
+  border-radius: 999px;
+  padding: 0.16rem 0.58rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #e6edf8;
+  color: #334c6e;
+}
+
+.status-pill--present {
+  background: #e9f7ef;
+  color: #1b7f4b;
+}
+
+.status-pill--absent {
+  background: #ffeaea;
+  color: #b73a3a;
+}
+
+.status-pill--half-day {
+  background: #fff4dd;
+  color: #9d6800;
+}
+
+.anomaly-tag {
+  border-radius: 999px;
+  padding: 0.16rem 0.52rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.anomaly-tag--late {
+  background: #fff7dc;
+  color: #9d6b00;
+}
+
+.anomaly-tag--missing {
+  background: #ffe7e7;
+  color: #a42f2f;
+}
+
+.empty-state {
+  margin: 0.4rem 0 0;
+  color: #6b788a;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .attendance-item {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-date {
+    justify-self: start;
+    min-width: 52px;
+  }
+}

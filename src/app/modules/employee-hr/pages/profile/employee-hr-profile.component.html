@@ -1,0 +1,294 @@
+<section class="employee-profile-page" *ngIf="canShowForm">
+  <header class="profile-header">
+    <div>
+      <h2>Profile</h2>
+      <p>Review your details below; click edit on any card to make changes.</p>
+    </div>
+  </header>
+
+  <section class="preview-banner" *ngIf="!isProfileLoading && isUsingPreviewData">
+    <p>Showing preview profile data because backend is currently unavailable.</p>
+    <button type="button" (click)="retryLoadProfile()">Try Live Data</button>
+  </section>
+
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit(currentEditingSection!)">
+    <div class="grid-container">
+      <!-- personal information card -->
+   <article
+  class="card personal-info"
+  formGroupName="basicDetails"
+  [class.card-editing]="sectionEditState.basicDetails"
+>
+  <header><h3>Personal Information</h3></header>
+
+  <div class="field-grid">
+    <div class="field">
+      <label>First Name</label>
+    <input
+  formControlName="firstName"
+  [readonly]="!sectionEditState.basicDetails"
+  [class.editable-highlight]="sectionEditState.basicDetails"
+/>
+    </div>
+
+    <div class="field">
+      <label>Last Name</label>
+      <input
+        formControlName="lastName"
+        [readonly]="!sectionEditState.basicDetails"
+         [class.editable-highlight]="sectionEditState.basicDetails"
+      />
+    </div>
+
+    <div class="field">
+      <label>Designation</label>
+      <input
+        formControlName="designation"
+        [readonly]="!sectionEditState.basicDetails"
+         [class.editable-highlight]="sectionEditState.basicDetails"
+      />
+    </div>
+
+    <div class="field">
+      <label>Date of Birth</label>
+      <input
+        type="date"
+        formControlName="dateOfBirth"
+        [readonly]="!sectionEditState.basicDetails"
+         [class.editable-highlight]="sectionEditState.basicDetails"
+      />
+    </div>
+
+    <div class="field">
+      <label>Gender</label>
+      <select
+        formControlName="gender"
+        [disabled]="!sectionEditState.basicDetails"
+         [class.editable-highlight]="sectionEditState.basicDetails"
+      >
+        <option value="MALE">MALE</option>
+        <option value="FEMALE">FEMALE</option>
+        <option value="OTHER">OTHER</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Marital Status</label>
+      <select
+        formControlName="maritalStatus"
+        [disabled]="!sectionEditState.basicDetails"
+          [class.editable-highlight]="sectionEditState.basicDetails"
+      >
+        <option value="SINGLE">SINGLE</option>
+        <option value="MARRIED">MARRIED</option>
+        <option value="DIVORCED">DIVORCED</option>
+        <option value="WIDOWED">WIDOWED</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Phone</label>
+      <input
+        formControlName="phoneNumber"
+        [readonly]="!sectionEditState.basicDetails"
+         [class.editable-highlight]="sectionEditState.basicDetails"
+      />
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <!-- keep readonly if you don't want edit -->
+    <input
+  formControlName="email"
+  [readonly]="!sectionEditState.basicDetails"
+  [class.editable-highlight]="sectionEditState.basicDetails"
+/>
+      
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button
+      type="button"
+      class="edit-btn"
+      (click)="toggleEditMode('basicDetails')"
+      *ngIf="!sectionEditState.basicDetails"
+    >
+      Edit
+    </button>
+
+    <ng-container *ngIf="sectionEditState.basicDetails">
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="cancelEdit('basicDetails')"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="save-btn"
+        (click)="onSubmit('basicDetails')"
+      >
+        Save
+      </button>
+    </ng-container>
+  </div>
+</article>
+
+      <!-- address information card -->
+      <article class="card address-info" formGroupName="addressDetails" [class.card-editing]="sectionEditState.addressDetails">
+        <header><h3>Address Information</h3></header>
+        <div class="field-grid">
+          <div class="field">
+            <label for="houseNumber">Address Line 1</label>
+            <input id="houseNumber" formControlName="houseNumber" [readonly]="!sectionEditState.addressDetails" [class.editable-highlight]="sectionEditState.addressDetails" />
+          </div>
+          <div class="field">
+            <label for="area">Address Line 2</label>
+            <input id="area" formControlName="area" [readonly]="!sectionEditState.addressDetails" [class.editable-highlight]="sectionEditState.addressDetails" />
+          </div>
+          <div class="field">
+            <label for="district">City / District</label>
+            <input id="district" formControlName="district" [readonly]="!sectionEditState.addressDetails" [class.editable-highlight]="sectionEditState.addressDetails" />
+          </div>
+          <div class="field">
+            <label for="state">State</label>
+            <input id="state" formControlName="state" [readonly]="!sectionEditState.addressDetails" [class.editable-highlight]="sectionEditState.addressDetails" />
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input id="country" formControlName="country" [readonly]="!sectionEditState.addressDetails" [class.editable-highlight]="sectionEditState.addressDetails" />
+          </div>
+          <div class="field">
+            <label for="pincode">Pincode</label>
+            <input id="pincode" formControlName="pincode" [readonly]="!sectionEditState.addressDetails" [class.editable-highlight]="sectionEditState.addressDetails" />
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="edit-btn" (click)="toggleEditMode('addressDetails')" *ngIf="!sectionEditState.addressDetails">Edit</button>
+          <ng-container *ngIf="sectionEditState.addressDetails">
+            <button type="button" class="cancel-btn" [disabled]="isSavingSection('addressDetails')" (click)="cancelEdit('addressDetails')">Cancel</button>
+            <button type="button" class="save-btn" [disabled]="isSavingSection('addressDetails')" [class.is-saving]="isSavingSection('addressDetails')" (click)="onSubmit('addressDetails')">
+              <span class="saving-content" *ngIf="isSavingSection('addressDetails'); else addressSaveLabel">
+                <span class="saving-dot"></span>
+                Saving...
+              </span>
+              <ng-template #addressSaveLabel>Save</ng-template>
+            </button>
+          </ng-container>
+        </div>
+      </article>
+
+      <!-- emergency contacts card -->
+      <article class="card emergency-contacts" formArrayName="emergencyContactDetails" [class.card-editing]="sectionEditState.emergencyContactDetails">
+        <header><h3>Emergency Contacts</h3></header>
+        <p class="empty-emergency-message" *ngIf="!hasEmergencyContacts()">
+          No emergency contact details available yet.
+        </p>
+        <div *ngFor="let ctrl of getEmergencyContactControls(); let i = index" [formGroupName]="i" class="contact-entry">
+          <div class="field-grid">
+            <div class="field">
+              <label>Relationship</label>
+              <input formControlName="relation" [readonly]="!sectionEditState.emergencyContactDetails" [class.editable-highlight]="sectionEditState.emergencyContactDetails" />
+            </div>
+            <div class="field">
+              <label>Name</label>
+              <input formControlName="contactName" [readonly]="!sectionEditState.emergencyContactDetails" [class.editable-highlight]="sectionEditState.emergencyContactDetails" />
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input formControlName="contactPhoneNumber" [readonly]="!sectionEditState.emergencyContactDetails" [class.editable-highlight]="sectionEditState.emergencyContactDetails" />
+            </div>
+          </div>
+        </div>
+        <div class="card-actions" *ngIf="!sectionEditState.emergencyContactDetails || hasEmergencyContacts()">
+          <button type="button" class="edit-btn" (click)="toggleEditMode('emergencyContactDetails')" *ngIf="!sectionEditState.emergencyContactDetails">Edit</button>
+          <ng-container *ngIf="sectionEditState.emergencyContactDetails">
+            <button type="button" class="cancel-btn" [disabled]="isSavingSection('emergencyContactDetails')" (click)="cancelEdit('emergencyContactDetails')">Cancel</button>
+            <button type="button" class="save-btn" [disabled]="isSavingSection('emergencyContactDetails')" [class.is-saving]="isSavingSection('emergencyContactDetails')" (click)="onSubmit('emergencyContactDetails')">
+              <span class="saving-content" *ngIf="isSavingSection('emergencyContactDetails'); else emergencySaveLabel">
+                <span class="saving-dot"></span>
+                Saving...
+              </span>
+              <ng-template #emergencySaveLabel>Save</ng-template>
+            </button>
+          </ng-container>
+        </div>
+      </article>
+
+      <!-- educational details card -->
+      <article class="card education" formGroupName="educationalDetails" [class.card-editing]="sectionEditState.educationalDetails">
+        <header><h3>Educational Details</h3></header>
+        <div class="field-grid">
+          <div class="field">
+            <label for="highestQualification">Highest Qualification</label>
+            <input id="highestQualification" formControlName="highestQualification" [readonly]="!sectionEditState.educationalDetails" [class.editable-highlight]="sectionEditState.educationalDetails" />
+          </div>
+          <div class="field">
+            <label for="specialization">Specialization</label>
+            <input id="specialization" formControlName="specialization" [readonly]="!sectionEditState.educationalDetails" [class.editable-highlight]="sectionEditState.educationalDetails" />
+          </div>
+          <div class="field">
+            <label for="university">University</label>
+            <input id="university" formControlName="university" [readonly]="!sectionEditState.educationalDetails" [class.editable-highlight]="sectionEditState.educationalDetails" />
+          </div>
+          <div class="field">
+            <label for="passedOutYear">Graduation Year</label>
+            <input id="passedOutYear" formControlName="passedOutYear" [readonly]="!sectionEditState.educationalDetails" [class.editable-highlight]="sectionEditState.educationalDetails" />
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="edit-btn" (click)="toggleEditMode('educationalDetails')" *ngIf="!sectionEditState.educationalDetails">Edit</button>
+          <ng-container *ngIf="sectionEditState.educationalDetails">
+            <button type="button" class="cancel-btn" [disabled]="isSavingSection('educationalDetails')" (click)="cancelEdit('educationalDetails')">Cancel</button>
+            <button type="button" class="save-btn" [disabled]="isSavingSection('educationalDetails')" [class.is-saving]="isSavingSection('educationalDetails')" (click)="onSubmit('educationalDetails')">
+              <span class="saving-content" *ngIf="isSavingSection('educationalDetails'); else educationSaveLabel">
+                <span class="saving-dot"></span>
+                Saving...
+              </span>
+              <ng-template #educationSaveLabel>Save</ng-template>
+            </button>
+          </ng-container>
+        </div>
+      </article>
+
+      <!-- career details card -->
+      <article class="card career" formGroupName="careerDetails" [class.card-editing]="sectionEditState.careerDetails">
+        <header><h3>Career Details</h3></header>
+        <div class="field-grid">
+          <div class="field">
+            <label for="skills">Skills</label>
+            <input id="skills" formControlName="skills" [readonly]="!sectionEditState.careerDetails" [class.editable-highlight]="sectionEditState.careerDetails" />
+          </div>
+          <div class="field">
+            <label for="certifications">Certifications</label>
+            <input id="certifications" formControlName="certifications" [readonly]="!sectionEditState.careerDetails" [class.editable-highlight]="sectionEditState.careerDetails" />
+          </div>
+          <div class="field">
+            <label for="linkedInUrl">LinkedIn</label>
+            <input id="linkedInUrl" formControlName="linkedInUrl" [readonly]="!sectionEditState.careerDetails" [class.editable-highlight]="sectionEditState.careerDetails" />
+          </div>
+          <div class="field">
+            <label for="resumeUrl">Resume URL</label>
+            <input id="resumeUrl" formControlName="resumeUrl" [readonly]="!sectionEditState.careerDetails" [class.editable-highlight]="sectionEditState.careerDetails" />
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="edit-btn" (click)="toggleEditMode('careerDetails')" *ngIf="!sectionEditState.careerDetails">Edit</button>
+          <ng-container *ngIf="sectionEditState.careerDetails">
+            <button type="button" class="cancel-btn" [disabled]="isSavingSection('careerDetails')" (click)="cancelEdit('careerDetails')">Cancel</button>
+            <button type="button" class="save-btn" [disabled]="isSavingSection('careerDetails')" [class.is-saving]="isSavingSection('careerDetails')" (click)="onSubmit('careerDetails')">
+              <span class="saving-content" *ngIf="isSavingSection('careerDetails'); else careerSaveLabel">
+                <span class="saving-dot"></span>
+                Saving...
+              </span>
+              <ng-template #careerSaveLabel>Save</ng-template>
+            </button>
+          </ng-container>
+        </div>
+      </article>
+    </div>
+  </form>
+</section>

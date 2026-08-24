@@ -1,0 +1,131 @@
+:host {
+  display: block;
+}
+
+.balance-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.balance-metric-card {
+  border: 1px solid #dde5f2;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.85rem;
+  box-shadow: 0 1px 4px rgba(18, 39, 67, 0.08);
+  animation: fadeInUp 0.45s ease both;
+}
+
+.balance-metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.balance-metric-head h4 {
+  margin: 0;
+  color: #2d3d55;
+  font-size: 0.95rem;
+}
+
+.leave-chip {
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #2b5dac;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.metric-content {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.progress-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.ring-inner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  color: #2f4360;
+  font-weight: 700;
+}
+
+.metric-list {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #5a6b82;
+  font-size: 0.82rem;
+}
+
+.metric-item strong {
+  color: #233752;
+}
+
+.metric-item--available strong {
+  color: #0f8a5c;
+}
+
+.progress-track {
+  margin-top: 0.7rem;
+  height: 0.45rem;
+  background: #e4ebf7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2f7de1, #43b581);
+}
+
+.empty-state {
+  margin: 0.4rem 0 0;
+  color: #6b788a;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 992px) {
+  .balance-zone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .balance-zone-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+<section class="leave-attendance-page">
+  <header class="dashboard-head">
+    <div>
+      <h2>Leave and Attendance</h2>
+      <p>Monthly attendance, leave balances, holidays, and request lifecycle at a glance.</p>
+    </div>
+  </header>
+
+  <div class="loading-shell" *ngIf="loading$ | async">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading leave and attendance dashboard...</p>
+  </div>
+
+  <section class="preview-shell" *ngIf="(loading$ | async) === false && (isUsingPreviewData$ | async)">
+    <p>Showing preview data because leave and attendance APIs are currently unavailable.</p>
+    <button type="button" (click)="retryLoadDashboard()">Try Live Data</button>
+  </section>
+
+  <ng-container *ngIf="viewModel$ | async as vm">
+    <div class="dashboard-grid" [class.dashboard-grid--loading]="loading$ | async">
+      <section class="dashboard-zone zone-a">
+        <header class="zone-head">
+          <h3>Zone A: Leave Balance Dashboard</h3>
+        </header>
+
+        <app-leave-balance-zone [balances]="vm.balances"></app-leave-balance-zone>
+      </section>
+
+      <section class="dashboard-zone zone-b">
+        <header class="zone-head">
+          <h3>Zone B: Attendance and Timesheet Logs</h3>
+        </header>
+
+        <app-attendance-logs-zone [logs]="vm.attendanceLogs"></app-attendance-logs-zone>
+      </section>
+
+      <section class="dashboard-zone zone-c">
+        <header class="zone-head">
+          <h3>Zone C: Company Holiday Calendar</h3>
+        </header>
+
+        <app-holiday-calendar-zone [holidays]="vm.holidays"></app-holiday-calendar-zone>
+      </section>
+
+      <section class="dashboard-zone zone-d">
+        <header class="zone-head">
+          <h3>Zone D: Leave History and Status</h3>
+        </header>
+
+        <app-leave-history-zone
+          [historyPage]="vm.leaveHistory"
+          (pageChange)="onPageChange($event)"
+        ></app-leave-history-zone>
+      </section>
+    </div>
+  </ng-container>
+</section>

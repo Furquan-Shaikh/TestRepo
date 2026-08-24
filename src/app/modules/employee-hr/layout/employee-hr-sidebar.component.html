@@ -1,0 +1,19 @@
+<aside class="employee-hr-sidebar" [class.open]="isOpen">
+  <div class="sidebar-header">
+    <h2>My HR Space</h2>
+    <button type="button" class="sidebar-close" (click)="closeSidebar.emit()">
+      X
+    </button>
+  </div>
+
+  <nav class="sidebar-nav" (click)="closeSidebar.emit()">
+    <a routerLink="/my-hr-space/home" routerLinkActive="active-link">Home</a>
+    <a routerLink="/my-hr-space/profile" routerLinkActive="active-link">Profile</a>
+    <a routerLink="/my-hr-space/add-user-profile" routerLinkActive="active-link">Add User Profile</a>
+    <a routerLink="/my-hr-space/user-details" routerLinkActive="active-link">Get User Details</a>
+    <a routerLink="/my-hr-space/leaves" routerLinkActive="active-link">Leave & Attendance</a>
+    <a routerLink="/my-hr-space/payroll" routerLinkActive="active-link">Payroll & Compensation</a>
+    <a routerLink="/my-hr-space/policies" routerLinkActive="active-link">Policies</a>
+    <a routerLink="/my-hr-space/helpdesk" routerLinkActive="active-link">Helpdesk</a>
+  </nav>
+</aside>

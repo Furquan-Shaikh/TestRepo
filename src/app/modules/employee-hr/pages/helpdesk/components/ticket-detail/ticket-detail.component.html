@@ -1,0 +1,78 @@
+<section class="ticket-detail" *ngIf="ticket as currentTicket; else noTicketTemplate">
+  <header class="ticket-detail__head">
+    <div>
+      <h3>{{ currentTicket.subject }}</h3>
+      <p>
+        Ticket #{{ currentTicket.id }} | {{ currentTicket.category }} | Created
+        {{ currentTicket.createdAt | date: 'd MMM y, h:mm a' }}
+      </p>
+    </div>
+    <span class="status-pill" [class.status-pill--closed]="currentTicket.status === ticketStatus.CLOSED">
+      {{ currentTicket.status }}
+    </span>
+  </header>
+
+  <section class="thread-zone">
+    <div class="thread-empty" *ngIf="!hasMessages">No conversation messages yet.</div>
+
+    <article
+      class="thread-message"
+      *ngFor="let message of currentTicket.messages; trackBy: trackByMessageId"
+      [class.thread-message--employee]="message.senderRole === 'EMPLOYEE'"
+      [class.thread-message--agent]="message.senderRole === 'HR_AGENT'"
+    >
+      <header>
+        <span>{{ message.senderRole === 'EMPLOYEE' ? 'You' : 'HR Agent' }}</span>
+        <time>{{ message.timestamp | date: 'd MMM, h:mm a' }}</time>
+      </header>
+      <p>{{ message.message }}</p>
+      <a *ngIf="message.attachmentUrl" [href]="message.attachmentUrl" target="_blank" rel="noopener noreferrer">
+        View Attachment
+      </a>
+    </article>
+  </section>
+
+  <section class="reply-zone">
+    <p class="closed-note" *ngIf="currentTicket.status === ticketStatus.CLOSED">
+      This ticket is closed. Reply is disabled.
+    </p>
+
+    <label for="replyMessage">Add Reply</label>
+    <textarea
+      id="replyMessage"
+      rows="4"
+      [(ngModel)]="replyMessage"
+      [disabled]="currentTicket.status === ticketStatus.CLOSED || isSubmittingReply"
+      placeholder="Type your response..."
+    ></textarea>
+
+    <div class="reply-actions">
+      <label class="attach-btn" [class.attach-btn--disabled]="currentTicket.status === ticketStatus.CLOSED">
+        <input
+          type="file"
+          accept=".pdf,.png,.jpg,.jpeg"
+          [disabled]="currentTicket.status === ticketStatus.CLOSED || isSubmittingReply"
+          (change)="onReplyAttachmentSelected($event)"
+        />
+        Attach File
+      </label>
+
+      <button
+        type="button"
+        class="submit-btn"
+        [disabled]="currentTicket.status === ticketStatus.CLOSED || isSubmittingReply || !replyMessage.trim()"
+        (click)="submitReply()"
+      >
+        {{ isSubmittingReply ? 'Sending...' : 'Send Reply' }}
+      </button>
+    </div>
+
+    <p class="file-name" *ngIf="selectedReplyAttachment">{{ selectedReplyAttachment.name }}</p>
+  </section>
+</section>
+
+<ng-template #noTicketTemplate>
+  <section class="ticket-detail ticket-detail--empty">
+    <p>Select a ticket from history to view its conversation.</p>
+  </section>
+</ng-template>

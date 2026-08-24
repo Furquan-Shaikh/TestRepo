@@ -1,0 +1,115 @@
+<div class="container" *ngIf="!showSuccessCard">
+  <div class="header">
+    <h4><b>Welcome To The New Client Page</b></h4>
+  </div>
+
+   <div class="error-popup" *ngIf="errorMessage">
+      <span>{{ errorMessage }}</span>
+      <button type="button" class="close-popup-btn" (click)="closePopup()">&times;</button>
+    </div>
+
+  <form [formGroup]="clientForm" (ngSubmit)="onSave()">
+
+    <div class="form-group">
+      <label>Company Name *</label>
+      <input type="text" formControlName="companyName" />
+      <small *ngIf="clientForm.get('companyName')?.invalid && clientForm.get('companyName')?.touched">
+        Company Name is required
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label>Email *</label>
+      <input type="email" formControlName="email" />
+      <small *ngIf="clientForm.get('email')?.invalid && clientForm.get('email')?.touched">
+        Valid Email is required (should contain &#64;)
+      </small>
+    </div>
+
+    <div class="form-group mobile-group">
+      <label>Mobile *</label>
+      <div class="mobile-wrapper">
+        <select formControlName="countryCode">
+          <option value="+1">US (+1)</option>
+          <option value="+91">India (+91)</option>
+        </select>
+        <input type="tel" formControlName="mobile" placeholder="Phone number" />
+      </div>
+      <small *ngIf="clientForm.get('mobile')?.invalid && clientForm.get('mobile')?.touched">
+        Mobile is required
+      </small>
+      <small *ngIf="clientForm.get('mobile')?.hasError('pattern') && clientForm.get('mobile')?.touched">
+        Must use numbers only
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label>Password *</label>
+      <input type="password" formControlName="password" />
+      <small *ngIf="clientForm.get('password')?.invalid && clientForm.get('password')?.touched">
+        Minimum 6 characters required
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label>Domain *</label>
+      <select formControlName="domain">
+        <option value="">Select Domain</option>
+        <option *ngFor="let d of domains" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Address *</label>
+      <textarea formControlName="address"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Country *</label>
+      <select formControlName="country">
+        <option value="">Select Country</option>
+        <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>State *</label>
+      <input type="text" formControlName="state" />
+    </div>
+
+    <div class="form-group">
+      <label>Postal Code *</label>
+      <input type="text" formControlName="postalCode" />
+    </div>
+
+    <div class="form-group">
+      <label>Company Certificate (PDF, Max 10MB) *</label>
+      <input type="file" (change)="onFileSelect($event, 'certificate')" accept=".pdf" />
+      <p *ngIf="certificateFileName">{{ certificateFileName }}</p>
+    </div>
+
+    <div class="form-group">
+      <label>Company Logo (PDF, Max 10MB) *</label>
+      <input type="file" (change)="onFileSelect($event, 'logo')" accept=".pdf" />
+      <p *ngIf="logoFileName">{{ logoFileName }}</p>
+    </div>
+
+    <div class="buttons">
+      <button type="submit">Save</button>
+      <button type="button" class="cancel" (click)="onCancel()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-overlay" *ngIf="showSuccessCard">
+  <div class="success-card">
+    <button class="close-btn" (click)="CloseCard()">&times;</button>
+    <div class="card-header">
+      <h5>Successfully generated Client ID and sent to Registered Mail ID</h5>
+    </div>
+    <div class="client-id-box">
+      <label>Company ID</label>
+      <input type="text" [value]="generatedCompanyId" readonly />
+    </div>
+  </div>
+</div>

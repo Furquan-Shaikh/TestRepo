@@ -1,0 +1,301 @@
+:host {
+  --hr-bg-0: #f2f5fb;
+  --hr-bg-1: #e8f0fd;
+  --hr-panel: #ffffff;
+  --hr-text: #12233b;
+  --hr-text-soft: #58708d;
+  --hr-line: #d6dfeb;
+  --hr-brand: #0e4f8a;
+  --hr-brand-strong: #083b67;
+  --hr-brand-tint: #dcecff;
+  --hr-accent: #11a36b;
+  --hr-shadow: 0 18px 50px rgba(15, 40, 70, 0.14);
+  display: block;
+  min-height: 100vh;
+  font-family: 'Manrope', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--hr-text);
+}
+
+.employee-hr-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 0% 100%, rgba(17, 163, 107, 0.1), transparent 60%),
+    linear-gradient(145deg, var(--hr-bg-0), var(--hr-bg-1));
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: rgba(13, 24, 38, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.25s ease;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.employee-hr-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1.25rem;
+  border-right: 1px solid var(--hr-line);
+  background: linear-gradient(180deg, #ffffff, #f7fbff);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 9;
+}
+
+.brand-wrap {
+  padding: 0.2rem 0.25rem 0.95rem;
+}
+
+.brand-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hr-text-soft);
+}
+
+.sidebar-top h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.sidebar-nav {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sidebar-nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--hr-text);
+  padding: 0.72rem 0.82rem;
+  border-radius: 0.7rem;
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+  background: #eef5ff;
+  border-color: #c9def7;
+  color: var(--hr-brand-strong);
+  transform: translateX(3px);
+}
+
+.sidebar-nav a.active-link {
+  background: var(--hr-brand-tint);
+  border-color: #bfd9ff;
+  color: var(--hr-brand-strong);
+}
+
+.sidebar-nav a.active-link::before {
+  content: '';
+  position: absolute;
+  left: -0.2rem;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  width: 0.22rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--hr-brand), #2b77b8);
+}
+
+.sidebar-bottom {
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--hr-line);
+}
+
+.back-dashboard-btn {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  background: linear-gradient(135deg, var(--hr-brand), #1f6cac);
+  color: #ffffff;
+  padding: 0.78rem 0.9rem;
+  border-radius: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 22px rgba(14, 79, 138, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.back-dashboard-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow: 0 10px 24px rgba(14, 79, 138, 0.34);
+}
+
+.employee-hr-main-area {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.employee-hr-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--hr-line);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.menu-button {
+  display: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid #bdd2ea;
+  background: #ffffff;
+  border-radius: 0.7rem;
+  padding: 0.35rem;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  height: 2px;
+  margin: 4px 2px;
+  border-radius: 999px;
+  background: var(--hr-brand-strong);
+}
+
+.header-title-group h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+
+.header-title-group p {
+  margin: 0.2rem 0 0;
+  color: var(--hr-text-soft);
+  font-size: 0.92rem;
+}
+
+.employee-hr-content {
+  padding: 1.1rem 1.25rem 1.25rem;
+  min-width: 0;
+}
+
+.content-card {
+  position: relative;
+  min-height: calc(100vh - 132px);
+  border: 1px solid #d8e2ef;
+  border-radius: 1rem;
+  background: var(--hr-panel);
+  box-shadow: var(--hr-shadow);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+@media (max-width: 992px) {
+  .employee-hr-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-hr-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(86vw, 320px);
+    transform: translateX(-104%);
+    transition: transform 0.25s ease;
+  }
+
+  .employee-hr-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-button {
+    display: inline-block;
+  }
+
+  .employee-hr-content {
+    padding: 0.9rem;
+  }
+
+  .content-card {
+    min-height: calc(100vh - 116px);
+    border-radius: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .employee-hr-header {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .header-title-group h1 {
+    font-size: 1.2rem;
+  }
+
+  .header-title-group p {
+    font-size: 0.82rem;
+  }
+}
+/* Dropdown */
+.dropdown {
+  width: 100%;
+}
+
+.dropdown-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  color: #17365d;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.dropdown-title:hover {
+  background: #eaf3ff;
+}
+
+.submenu {
+  margin-left: 18px;
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid #d9e2ef;
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+.submenu a {
+  padding: 8px 10px;
+  margin: 2px 0;
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all .2s ease;
+}
+
+.submenu a:hover {
+  background: #eef5ff;
+  color: #1565c0;
+}
+
+.submenu a.active-link {
+  background: #dbeafe;
+  color: #1565c0;
+  font-weight: 600;
+}

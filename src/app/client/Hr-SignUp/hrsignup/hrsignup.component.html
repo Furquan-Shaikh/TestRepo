@@ -1,0 +1,41 @@
+<div class="hr-container">
+  <div class="hr-card">
+    <h2>HR Signup</h2>
+
+     <div class="error-popup" *ngIf="message">
+      <span>{{ message }}</span>
+      <button type="button" class="close-popup-btn" (click)="closePopup()">&times;</button>
+    </div>
+
+    <form [formGroup]="hrForm" (ngSubmit)="onSubmit()">
+
+      <input type="text" placeholder="Full Name" formControlName="fullName" />
+      <div *ngIf="hrForm.get('fullName')?.invalid && hrForm.get('fullName')?.touched" class="validation-error">
+        Full Name is required.
+      </div>
+
+      <input type="text" placeholder="Client Code" maxlength="6" formControlName="clientCode" />
+      <div *ngIf="hrForm.get('clientCode')?.invalid && hrForm.get('clientCode')?.touched" class="validation-error">
+        Client Code is required & must be 6 numeric digits only.
+      </div>
+
+      <input type="email" placeholder="Company Email" formControlName="email" />
+      <div *ngIf="hrForm.get('email')?.invalid && hrForm.get('email')?.touched" class="validation-error">
+        <span *ngIf="hrForm.get('email')?.errors?.['required']">Email is required.</span>
+        <span *ngIf="hrForm.get('email')?.errors?.['email']">Please enter a valid email address (must contain &#64;).</span>
+      </div>
+
+      <input type="password" placeholder="Password" formControlName="password" />
+      <div *ngIf="hrForm.get('password')?.invalid && hrForm.get('password')?.touched" class="validation-error">
+        <span *ngIf="hrForm.get('password')?.errors?.['required']">Password is required.</span>
+        <span *ngIf="hrForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</span>
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Registering...' : 'Register' }}
+      </button>
+
+
+    </form>
+  </div>
+</div>

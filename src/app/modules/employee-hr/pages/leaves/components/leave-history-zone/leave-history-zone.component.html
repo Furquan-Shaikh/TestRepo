@@ -1,0 +1,53 @@
+<div class="history-zone" *ngIf="historyPage.items.length > 0; else emptyHistoryTemplate">
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Request Date</th>
+          <th>Leave Type</th>
+          <th>From - To</th>
+          <th>Total Days</th>
+          <th>Reason</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of historyPage.items; let i = index" [style.animationDelay.ms]="i * 55">
+          <td>{{ row.requestDate | date: 'd MMM y' }}</td>
+          <td>{{ row.leaveType }}</td>
+          <td>{{ row.fromDate | date: 'd MMM' }} - {{ row.toDate | date: 'd MMM y' }}</td>
+          <td>{{ row.totalDays }}</td>
+          <td class="reason-col" [title]="row.reason">{{ row.reason }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="statusBadgeClass(row.status)">{{ row.status }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="table-footer" *ngIf="historyPage.totalPages > 1">
+    <p class="pagination-text">
+      Showing {{ historyPage.items.length }} entries, page {{ historyPage.page + 1 }} of
+      {{ historyPage.totalPages }}
+    </p>
+
+    <div class="pagination-actions">
+      <button type="button" class="page-btn" (click)="emitPreviousPage()" [disabled]="historyPage.page <= 0">
+        Prev
+      </button>
+      <button
+        type="button"
+        class="page-btn"
+        (click)="emitNextPage()"
+        [disabled]="historyPage.page >= historyPage.totalPages - 1"
+      >
+        Next
+      </button>
+    </div>
+  </footer>
+</div>
+
+<ng-template #emptyHistoryTemplate>
+  <p class="empty-state">No leave history found.</p>
+</ng-template>

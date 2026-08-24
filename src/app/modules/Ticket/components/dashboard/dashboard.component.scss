@@ -1,0 +1,189 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f9;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  background: #334155;
+}
+
+.sidebar .active {
+  background: #2563eb;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  height: 70px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.search input {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.profile img {
+  border-radius: 50%;
+}
+
+/* Subnav */
+.subnav {
+  background: white;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.subnav span {
+  margin-right: 25px;
+  cursor: pointer;
+  padding-bottom: 4px;
+}
+
+.subnav .active {
+  border-bottom: 2px solid #2563eb;
+  font-weight: bold;
+}
+
+/* Board */
+.board {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+/* Columns */
+.column {
+  width: 280px;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.column h4 {
+  margin-bottom: 10px;
+}
+
+/* Status Colors */
+.to-do { color: #6b7280; }
+.in-progress { color: #f59e0b; }
+.in-review { color: #3b82f6; }
+.complete { color: #10b981; }
+
+/* Task Card */
+.task-card {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+
+.task-id {
+  font-size: 11px;
+  color: gray;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.card-footer img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-task-global {
+  margin-top: 20px;
+  text-align: center;
+}
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+.subnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.right-actions button {
+  margin-left: 10px;
+}
+
+.list-container {
+  padding: 20px;
+}
+
+.list-group {
+  margin-bottom: 30px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mini-add {
+  background: transparent;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 13px;
+}

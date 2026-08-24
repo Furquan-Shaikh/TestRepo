@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+.holiday-zone {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.holiday-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0.7rem;
+  align-items: center;
+  border: 1px solid #dce5f2;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.65rem;
+  box-shadow: 0 1px 4px rgba(18, 39, 67, 0.08);
+  animation: fadeInUp 0.45s ease both;
+}
+
+.holiday-item--next {
+  border-color: #f0b72f;
+  background: linear-gradient(90deg, #fffdf6, #ffffff);
+}
+
+.holiday-date {
+  border-radius: 8px;
+  background: #edf3ff;
+  display: grid;
+  justify-items: center;
+  padding: 0.45rem 0.35rem;
+}
+
+.holiday-date strong {
+  line-height: 1;
+  font-size: 1.05rem;
+  color: #2f4870;
+}
+
+.holiday-date span {
+  margin-top: 0.2rem;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: #617494;
+}
+
+.holiday-name {
+  margin: 0;
+  color: #2a3d5a;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.holiday-meta {
+  margin: 0.24rem 0 0;
+  color: #6b7a90;
+  font-size: 0.74rem;
+}
+
+.holiday-kind {
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  background: #e9f7ef;
+  color: #227a4f;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.holiday-kind--restricted {
+  background: #fff5d9;
+  color: #9f6b00;
+}
+
+.empty-state {
+  margin: 0.4rem 0 0;
+  color: #6b788a;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .holiday-item {
+    grid-template-columns: 52px 1fr;
+  }
+
+  .holiday-kind {
+    justify-self: start;
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,90 @@
+<form [formGroup]="ticketForm" (ngSubmit)="onSubmit()" class="ticket-form">
+
+  <!-- TITLE -->
+  <div class="form-group">
+    <label>Title <span class="required">*</span></label>
+    <input type="text" formControlName="title" placeholder="Enter ticket title" />
+    <small class="error" *ngIf="isFieldInvalid('title')">
+      Title must be at least 3 characters
+    </small>
+  </div>
+
+  <!-- DESCRIPTION (UI ONLY) -->
+  <!-- <div class="form-group">
+    <label>Description <span class="required">*</span></label>
+    <textarea rows="4" formControlName="description" placeholder="Describe the issue (UI only)"></textarea>
+    <small class="error" *ngIf="isFieldInvalid('description')">
+      Description must be at least 5 characters
+    </small>
+  </div> -->
+  <div class="form-group">
+    <label>Description</label>
+    <div #editorContainer class="quill-editor"></div>
+  </div>
+
+  <!-- PRIORITY -->
+  <div class="form-group">
+    <label>Priority <span class="required">*</span></label>
+    <select formControlName="priority">
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+      <option value="URGENT">URGENT</option>
+    </select>
+  </div>
+
+  <!-- STATUS -->
+  <div class="form-group">
+    <label>Status <span class="required">*</span></label>
+    <select formControlName="status">
+      <option value="TO_DO">TO_DO</option>
+      <option value="IN_PROGRESS">IN_PROGRESS</option>
+      <option value="IN_REVIEW">IN_REVIEW</option>
+      <option value="COMPLETE">COMPLETE</option>
+    </select>
+  </div>
+
+  <!-- DUE DATE -->
+  <div class="form-group">
+    <label>Due Date <span class="required">*</span></label>
+    <input type="date" formControlName="dueDate" />
+    <small class="error" *ngIf="isFieldInvalid('dueDate')">
+      Due date is required
+    </small>
+  </div>
+
+  <div class="form-group assignee-box">
+    <label>Assignee <span class="required">*</span></label>
+    <!-- INPUT -->
+    <input type="text" placeholder="🔍 Search or enter name..." class="assignee-input" [(ngModel)]="searchText" [ngModelOptions]="{standalone: true}"
+      (input)="searchUsers()" (focus)="showDropdown = true" (click)="$event.stopPropagation()" />
+    <!-- DROPDOWN -->
+    <div class="assignee-dropdown" *ngIf="showDropdown" (click)="$event.stopPropagation()">
+      <div class="assignee-item" *ngFor="let u of filteredUsers" (click)="selectUser(u)">
+        {{ u.firstName }} {{ u.lastName }}
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPE -->
+  <div class="form-group">
+    <label>Type <span class="required">*</span></label>
+    <select formControlName="type">
+      <option value="TICKET">TICKET</option>
+      <option value="SUBTASK">SUBTASK</option>
+      <option value="PERSONAL">PERSONAL</option>
+    </select>
+  </div>
+
+  <!-- PARENT ID -->
+  <div class="form-group">
+    <label>Parent ID (Optional)</label>
+    <input type="number" formControlName="parentId" placeholder="Enter parent task ID" />
+  </div>
+
+  <!-- SUBMIT -->
+  <button type="submit" class="btn-primary" [disabled]="ticketForm.invalid">
+    Create Ticket
+  </button>
+
+</form>

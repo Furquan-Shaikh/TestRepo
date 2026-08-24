@@ -1,0 +1,95 @@
+<!-- ================= SUB NAVIGATION ================= -->
+<div class="subnav">
+
+  <div class="left-tabs">
+    <span
+      *ngFor="let tab of tabs"
+      [class.active]="tab === activeTab"
+      (click)="setActiveTab(tab)">
+      {{ tab }}
+    </span>
+  </div>
+
+  <div class="right-actions">
+    <button
+      class="view-btn"
+      [class.active]="viewMode === 'list'"
+      (click)="viewMode = 'list'">
+      List
+    </button>
+
+    <button
+      class="view-btn"
+      [class.active]="viewMode === 'board'"
+      (click)="viewMode = 'board'">
+      Board
+    </button>
+
+    <button class="add-btn" (click)="addTask()">
+      + Add Task
+    </button>
+  </div>
+
+</div>
+
+<!-- ================= LIST VIEW ================= -->
+<div *ngIf="viewMode === 'list'" class="list-container">
+
+  <div *ngFor="let col of columns" class="list-group">
+
+    <div class="list-header">
+      <h4>{{ col }}</h4>
+      <button class="mini-add" (click)="addTask(col)">+ Add Task</button>
+    </div>
+
+    <!-- ✅ Clickable task card -->
+    <div
+      *ngFor="let task of getTasks(col)"
+      class="task-card"
+      (click)="openTask(task)">
+      <small class="task-id">#{{ task.id }}</small>
+      <h5>{{ task.title }}</h5>
+      <div class="task-meta">
+        <span class="priority-dot priority-{{ task.priority | lowercase }}"></span>
+        <span class="task-priority">{{ task.priority }}</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= BOARD VIEW ================= -->
+<div *ngIf="viewMode === 'board'" class="board">
+
+  <div class="column" *ngFor="let col of columns">
+
+    <div class="column-header">
+      <h4>{{ col }}</h4>
+      <button class="mini-add" (click)="addTask(col)">+ Add Task</button>
+    </div>
+
+    <!-- ✅ Clickable task card -->
+    <div
+      class="task-card"
+      *ngFor="let task of getTasks(col)"
+      (click)="openTask(task)">
+      <small class="task-id">#{{ task.id }}</small>
+      <h5>{{ task.title }}</h5>
+      <div class="task-meta">
+        <span class="priority-dot priority-{{ task.priority | lowercase }}"></span>
+        <span class="task-priority">{{ task.priority }}</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= TASK DETAIL PANEL ================= -->
+<app-task-detail-panel
+  *ngIf="selectedTask"
+  [task]="selectedTask"
+  (closed)="closePanel()"
+  (taskUpdated)="onTaskUpdated($event)">
+</app-task-detail-panel>

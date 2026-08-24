@@ -1,0 +1,191 @@
+<section class="payroll-page" [class.payroll-page--privacy]="isPrivacyModeEnabled" aria-live="polite">
+  <header class="payroll-page__header">
+    <div>
+      <h2>Payroll and Compensation</h2>
+      <p>Track salary payouts, tax setup, and payslip downloads in one place.</p>
+    </div>
+  </header>
+
+  <section class="payroll-state payroll-state--loading" *ngIf="isDashboardLoading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading payroll dashboard...</p>
+  </section>
+
+  <section class="payroll-state payroll-state--error" *ngIf="!isDashboardLoading && dashboardLoadError">
+    <p>{{ dashboardLoadError }}</p>
+    <button type="button" (click)="loadPayrollDashboard()">Retry</button>
+  </section>
+
+  <section class="payroll-state payroll-state--preview" *ngIf="!isDashboardLoading && isUsingPreviewData">
+    <p>Showing preview data because payroll API is currently unavailable.</p>
+    <button type="button" (click)="loadPayrollDashboard()">Try Live Data</button>
+  </section>
+
+  <ng-container *ngIf="!isDashboardLoading && dashboardData as dashboard">
+    <div class="payroll-grid">
+      <section class="payroll-zone zone-a">
+        <header class="zone-header">
+          <h3>Compensation Overview</h3>
+          <button type="button" class="privacy-toggle" (click)="togglePrivacyMode()">
+            <span aria-hidden="true">&#128065;</span>
+            <span>{{ isPrivacyModeEnabled ? 'Show Values' : 'Hide Values' }}</span>
+          </button>
+        </header>
+
+        <div class="compensation-metrics">
+          <article class="metric-card">
+            <p class="metric-label">Annual CTC</p>
+            <p class="metric-value">{{ maskCurrency(dashboard.compensation.annualCtc) }}</p>
+          </article>
+
+          <article class="metric-card">
+            <p class="metric-label">Current Monthly Gross</p>
+            <p class="metric-value">{{ maskCurrency(dashboard.compensation.currentMonthlyGross) }}</p>
+          </article>
+
+          <article class="metric-card">
+            <p class="metric-label">Current Monthly Net Pay</p>
+            <p class="metric-value">{{ maskCurrency(dashboard.compensation.currentMonthlyNetPay) }}</p>
+          </article>
+
+          <article class="metric-card">
+            <p class="metric-label">Next Payday</p>
+            <p class="metric-value">{{ dashboard.compensation.nextPayday | date: 'd MMM y' }}</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="payroll-zone zone-b">
+        <header class="zone-header">
+          <h3>Payslip Archive (Last 12 Months)</h3>
+        </header>
+
+        <ng-container *ngIf="dashboard.payslips.length > 0; else emptyPayslipsTemplate">
+          <div class="table-container">
+            <table class="payslip-table">
+              <thead>
+                <tr>
+                  <th>Month / Year</th>
+                  <th>Gross Pay</th>
+                  <th>Total Deductions</th>
+                  <th>Net Pay</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let slip of dashboard.payslips">
+                  <td>{{ slip.month }} {{ slip.year }}</td>
+                  <td>{{ maskCurrency(slip.grossPay) }}</td>
+                  <td>{{ maskCurrency(slip.totalDeductions) }}</td>
+                  <td>{{ maskCurrency(slip.netPay) }}</td>
+                  <td>
+                    <span
+                      class="run-status"
+                      [class.run-status--processed]="slip.status === 'PROCESSED'"
+                      [class.run-status--on-hold]="slip.status === 'ON_HOLD'"
+                      [class.run-status--failed]="slip.status === 'FAILED'"
+                    >
+                      {{ slip.status }}
+                    </span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="download-btn"
+                      (click)="downloadPdf(slip.id, slip)"
+                      [disabled]="isPayslipDownloading(slip.id) || isUsingPreviewData"
+                    >
+                      <span class="inline-spinner" *ngIf="isPayslipDownloading(slip.id)" aria-hidden="true"></span>
+                      <span>
+                        {{
+                          isUsingPreviewData
+                            ? 'Preview Only'
+                            : isPayslipDownloading(slip.id)
+                              ? 'Downloading...'
+                              : 'Download PDF'
+                        }}
+                      </span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+
+        <ng-template #emptyPayslipsTemplate>
+          <article class="empty-payslip-state">
+            <div class="empty-payslip-state__art" aria-hidden="true">
+              <svg viewBox="0 0 120 80" role="img">
+                <rect x="8" y="8" width="104" height="64" rx="8" ry="8"></rect>
+                <line x1="20" y1="26" x2="92" y2="26"></line>
+                <line x1="20" y1="40" x2="102" y2="40"></line>
+                <line x1="20" y1="54" x2="75" y2="54"></line>
+              </svg>
+            </div>
+            <p>No payslips generated yet.</p>
+          </article>
+        </ng-template>
+      </section>
+
+      <section class="payroll-zone zone-c">
+        <header class="zone-header">
+          <h3>Statutory and Bank Details</h3>
+        </header>
+
+        <dl class="details-list">
+          <div>
+            <dt>Bank Name</dt>
+            <dd>{{ dashboard.statutoryBankDetails.bankName }}</dd>
+          </div>
+          <div>
+            <dt>Account Number</dt>
+            <dd>{{ maskAccountNumber(dashboard.statutoryBankDetails.accountNumber) }}</dd>
+          </div>
+          <div>
+            <dt>IFSC</dt>
+            <dd>{{ dashboard.statutoryBankDetails.ifsc }}</dd>
+          </div>
+          <div>
+            <dt>PAN Number</dt>
+            <dd>{{ dashboard.statutoryBankDetails.panNumber }}</dd>
+          </div>
+          <div>
+            <dt>UAN</dt>
+            <dd>{{ dashboard.statutoryBankDetails.uan }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="payroll-zone zone-d">
+        <header class="zone-header">
+          <h3>Tax and Investment Summary</h3>
+        </header>
+
+        <div class="tax-summary">
+          <p><span>Tax Regime</span><strong>{{ dashboard.taxSummary.taxRegime }}</strong></p>
+          <p>
+            <span>Declared Investments</span>
+            <strong>{{ maskCurrency(dashboard.taxSummary.declaredInvestments) }}</strong>
+          </p>
+          <p>
+            <span>Estimated TDS / Month</span>
+            <strong>{{ maskCurrency(dashboard.taxSummary.estimatedTdsPerMonth) }}</strong>
+          </p>
+
+          <div class="declaration-status">
+            <span>Declaration Window</span>
+            <span
+              class="status-badge"
+              [class.status-badge--open]="dashboard.taxSummary.declarationWindowStatus === 'OPEN'"
+              [class.status-badge--locked]="dashboard.taxSummary.declarationWindowStatus === 'LOCKED'"
+            >
+              {{ dashboard.taxSummary.declarationWindowStatus }}
+            </span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </ng-container>
+</section>

@@ -1,0 +1,56 @@
+<div class="employee-container">
+   
+  <h2>Employee Details</h2>
+
+  <table class="employee-table" *ngIf="employees.length > 0">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Role</th>
+        <th>Salary</th>
+        <th>Joining Date</th>
+        <th>Status</th>
+        <th>Experience</th>
+        <th>Qualification</th>
+        <th>Address</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.phone }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.designation }}</td>
+        <td>{{ emp.role }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.joiningDate }}</td>
+        <td>{{ emp.status }}</td>
+        <td>{{ emp.experience }}</td>
+        <td>{{ emp.qualification }}</td>
+        <td>{{ emp.address }}</td>
+        <td>
+
+    <button class="delete-btn"
+            (click)="deleteEmployee(emp.id)">
+      🗑 Delete
+    </button>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <div *ngIf="employees.length === 0">
+    No employees found.
+  </div>
+
+</div>

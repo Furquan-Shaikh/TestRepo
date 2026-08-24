@@ -1,0 +1,161 @@
+<div class="chat-backdrop" (click)="close()">
+  <div class="chat-panel-wrapper" (click)="$event.stopPropagation()">
+
+    <!-- ===== LEFT: USER PROFILE CARD ===== -->
+    <div class="profile-card">
+
+      <div class="profile-avatar-section">
+        <div class="profile-avatar-circle" [style.background]="avatarGradient">
+          {{ getInitials(targetUser?.firstName + ' ' + targetUser?.lastName) }}
+        </div>
+        <div class="profile-status-dot"
+          [class.online]="targetUser?.status === 'online'"
+          [title]="targetUser?.status | titlecase">
+        </div>
+      </div>
+
+      <div class="profile-name">
+        {{ targetUser?.firstName }} {{ targetUser?.lastName }}
+      </div>
+      <div class="profile-role">
+        {{ targetUser?.roles?.[0] || targetUser?.userType || 'Member' }}
+      </div>
+
+      <!-- Info Chips -->
+      <div class="profile-chips">
+        <div class="chip">
+          <span class="chip-icon">&#64;</span>
+          <span class="chip-text">{{ targetUser?.username || '—' }}</span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">✉</span>
+          <span class="chip-text">{{ targetUser?.email || '—' }}</span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">#</span>
+          <span class="chip-text">ID {{ targetUser?.id }}</span>
+        </div>
+        <div class="chip" *ngIf="targetUser?.mobileNo">
+          <span class="chip-icon">📞</span>
+          <span class="chip-text">{{ targetUser?.mobileNo }}</span>
+        </div>
+        <div class="chip" *ngIf="targetUser?.location">
+          <span class="chip-icon">📍</span>
+          <span class="chip-text">{{ targetUser?.location }}</span>
+        </div>
+        <div class="chip" *ngIf="targetUser?.bio">
+          <span class="chip-icon">💬</span>
+          <span class="chip-text bio-text">{{ targetUser?.bio }}</span>
+        </div>
+      </div>
+
+      <div class="profile-divider"></div>
+      <div class="profile-stats-title">Task Overview</div>
+
+      <!-- Task Stats — different shapes -->
+      <div class="stats-grid">
+
+        <div class="stat-shape diamond total">
+          <span class="stat-num">{{ taskStats?.totalAssignedTasks || 0 }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+
+        <div class="stat-shape hexagon todo">
+          <span class="stat-num">{{ taskStats?.openTasksCount || 0 }}</span>
+          <span class="stat-label">To Do</span>
+        </div>
+
+        <div class="stat-shape triangle progress">
+          <span class="stat-num">{{ taskStats?.inProgressTasksCount || 0 }}</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+
+        <div class="stat-shape pentagon review">
+          <span class="stat-num">{{ taskStats?.inReviewTasksCount || 0 }}</span>
+          <span class="stat-label">In Review</span>
+        </div>
+
+        <div class="stat-shape star complete">
+          <span class="stat-num">{{ taskStats?.completedTasksCount || 0 }}</span>
+          <span class="stat-label">Complete</span>
+        </div>
+
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section" *ngIf="taskStats?.totalAssignedTasks">
+        <div class="progress-label">
+          Completion
+          <span class="progress-pct">{{ completionRate }}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width]="completionRate + '%'"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== RIGHT: CHAT WINDOW ===== -->
+    <div class="chat-window">
+
+      <div class="chat-header">
+        <div class="chat-user-info">
+          <div class="chat-avatar">
+            {{ getInitials(targetUser?.firstName + ' ' + targetUser?.lastName) }}
+          </div>
+          <div class="chat-user-details">
+            <span class="chat-user-name">
+              {{ targetUser?.firstName }} {{ targetUser?.lastName }}
+            </span>
+            <span class="chat-user-status"
+              [class.online]="targetUser?.status === 'online'">
+              {{ targetUser?.status || 'offline' }}
+            </span>
+          </div>
+        </div>
+        <button class="chat-close-btn" (click)="close()">✕</button>
+      </div>
+
+      <div class="chat-messages">
+        <div class="chat-loading" *ngIf="isLoading">Loading...</div>
+
+        <div *ngFor="let msg of messages"
+          class="chat-message"
+          [class.mine]="isMine(msg)"
+          [class.theirs]="!isMine(msg)">
+
+          <div class="msg-avatar" *ngIf="!isMine(msg)">
+            {{ getInitials(msg.senderName) }}
+          </div>
+
+          <div class="msg-bubble">
+            <p class="msg-text">{{ msg.message }}</p>
+            <span class="msg-time">{{ formatTime(msg.createdAt) }}</span>
+          </div>
+        </div>
+
+        <div class="no-messages" *ngIf="!isLoading && messages.length === 0">
+          No messages yet. Say hi! 👋
+        </div>
+
+        <div #messagesEnd></div>
+      </div>
+
+      <div class="chat-input-area">
+        <textarea
+          class="chat-input"
+          [(ngModel)]="newMessage"
+          (keydown)="onKeydown($event)"
+          placeholder="Type a message... (Enter to send)"
+          rows="1">
+        </textarea>
+        <button class="chat-send-btn"
+          [disabled]="!newMessage.trim() || isSending"
+          (click)="sendMessage()">
+          {{ isSending ? '...' : '➤' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

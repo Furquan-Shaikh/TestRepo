@@ -1,0 +1,147 @@
+<div class="task-status">
+
+    <!-- COMPLETE -->
+    <div class="status-item" (click)="toggle('complete')">
+        <span class="arrow" [class.rotate]="openStatus['complete']">▶</span>
+        <span class="status-label complete">✔ COMPLETE</span>
+        <span class="count">{{ completeCount }}</span>
+    </div>
+
+    <div *ngIf="openStatus['complete']">
+        <button class="mini-add" (click)="addTask('complete')">+ Add Task</button>
+
+        <div class="task-header">
+            <span>check</span>
+            <span>Name</span>
+            <span>Priority</span>
+            <span>Due Date</span>
+            <span></span>
+        </div>
+
+        <div *ngFor="let t of tasks.COMPLETE" class="task-row">
+            <input type="checkbox" [(ngModel)]="t.selected" />
+            <span class="task-name clickable" (click)="openTask(t); $event.stopPropagation()">
+                {{ t.title }}
+            </span>
+            <span class="priority" [ngClass]="t.priority?.toLowerCase()">⚑ {{ t.priority }}</span>
+            <span class="due-date">{{ t.dueDate ? (t.dueDate | date:'dd/MM/yyyy') : '-' }}</span>
+            <span *ngIf="t.selected" class="delete-icon" (click)="confirmDelete(t)" class="delete-icon"
+                (click)="confirmDelete(t)">
+                <svg class="delete-svg" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M9 3V4H4V6H5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V6H20V4H15V3H9ZM7 6H17V19H7V6ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z" />
+                </svg>
+            </span>
+        </div>
+    </div>
+
+    <!-- REVIEW -->
+    <div class="status-item" (click)="toggle('review')">
+        <span class="arrow" [class.rotate]="openStatus['review']">▶</span>
+        <span class="status-label review">● IN REVIEW</span>
+        <span class="count">{{ reviewCount }}</span>
+    </div>
+
+    <div *ngIf="openStatus['review']">
+        <button class="mini-add" (click)="addTask('review')">+ Add Task</button>
+
+        <div class="task-header">
+            <span></span>
+            <span>Name</span>
+            <span>Priority</span>
+            <span>Due Date</span>
+            <span></span>
+        </div>
+
+        <div *ngFor="let t of tasks.IN_REVIEW" class="task-row">
+            <input type="checkbox" [(ngModel)]="t.selected" />
+            <span class="task-name clickable" (click)="openTask(t); $event.stopPropagation()">
+                {{ t.title }}
+            </span>
+            <span class="priority" [ngClass]="t.priority?.toLowerCase()">⚑ {{ t.priority }}</span>
+            <span class="due-date">{{ t.dueDate ? (t.dueDate | date:'dd/MM/yyyy') : '-' }}</span>
+            <span *ngIf="t.selected" class="delete-icon" (click)="confirmDelete(t)" class="delete-icon"
+                (click)="confirmDelete(t)">
+                <svg class="delete-svg" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M9 3V4H4V6H5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V6H20V4H15V3H9ZM7 6H17V19H7V6ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z" />
+                </svg>
+            </span>
+        </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="status-item" (click)="toggle('inprogress')">
+        <span class="arrow" [class.rotate]="openStatus['inprogress']">▶</span>
+        <span class="status-label inprogress">● IN PROGRESS</span>
+        <span class="count">{{ progressCount }}</span>
+    </div>
+
+    <div *ngIf="openStatus['inprogress']">
+        <button class="mini-add" (click)="addTask('inprogress')">+ Add Task</button>
+
+        <div class="task-header">
+            <span></span>
+            <span>Name</span>
+            <span>Priority</span>
+            <span>Due Date</span>
+            <span></span>
+        </div>
+
+        <div *ngFor="let t of tasks.IN_PROGRESS" class="task-row">
+            <input type="checkbox" [(ngModel)]="t.selected" />
+            <span class="task-name clickable" (click)="openTask(t); $event.stopPropagation()">
+                {{ t.title }}
+            </span>
+            <span class="priority" [ngClass]="t.priority?.toLowerCase()">⚑ {{ t.priority }}</span>
+            <span class="due-date">{{ t.dueDate ? (t.dueDate | date:'dd/MM/yyyy') : '-' }}</span>
+            <span *ngIf="t.selected" class="delete-icon" (click)="confirmDelete(t)" class="delete-icon"
+                (click)="confirmDelete(t)">
+                <svg class="delete-svg" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M9 3V4H4V6H5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V6H20V4H15V3H9ZM7 6H17V19H7V6ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z" />
+                </svg>
+            </span>
+        </div>
+    </div>
+
+    <!-- TODO -->
+    <div class="status-item" (click)="toggle('todo')">
+        <span class="arrow" [class.rotate]="openStatus['todo']">▶</span>
+        <span class="status-label todo">○ TO DO</span>
+        <span class="count">{{ todoCount }}</span>
+    </div>
+
+    <div *ngIf="openStatus['todo']">
+        <button class="mini-add" (click)="addTask('todo')">+ Add Task</button>
+
+        <div class="task-header">
+            <span></span>
+            <span>Name</span>
+            <span>Priority</span>
+            <span>Due Date</span>
+            <span></span>
+        </div>
+
+        <div *ngFor="let t of tasks.TO_DO" class="task-row">
+            <input type="checkbox" [(ngModel)]="t.selected" />
+            <span class="task-name clickable" (click)="openTask(t); $event.stopPropagation()">
+                {{ t.title }}
+            </span>
+            <span class="priority" [ngClass]="t.priority?.toLowerCase()">⚑ {{ t.priority }}</span>
+            <span class="due-date">{{ t.dueDate ? (t.dueDate | date:'dd/MM/yyyy') : '-' }}</span>
+            <span *ngIf="t.selected" class="delete-icon" (click)="confirmDelete(t)" class="delete-icon"
+                (click)="confirmDelete(t)">
+                <svg class="delete-svg" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M9 3V4H4V6H5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V6H20V4H15V3H9ZM7 6H17V19H7V6ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z" />
+                </svg>
+            </span>
+        </div>
+    </div>
+
+</div>
+
+<app-task-detail-panel *ngIf="selectedTask" [task]="selectedTask" (closed)="closePanel()"
+    (taskUpdated)="onTaskUpdated($event)">
+</app-task-detail-panel>

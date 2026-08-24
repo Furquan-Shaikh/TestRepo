@@ -1,0 +1,205 @@
+<div class="teams-header">
+  <div class="header-item">
+
+    <!-- STATUS -->
+    <div class="group">
+      <div class="dropdown" (mouseenter)="resetFilters()">
+        <span class="item">Status</span>
+        <div class="dropdown-menu">
+          <!-- STATUS -->
+          <div (click)="setStatus('all')">
+            <span>All</span><span>{{ getAllCount() }}</span>
+          </div>
+          <div (click)="setStatus('online')">
+            <span>Online</span><span>{{ getOnlineCount() }}</span>
+          </div>
+          <div (click)="setStatus('offline')">
+            <span>Offline</span><span>{{ getOfflineCount() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT TYPE -->
+    <div class="group">
+      <div class="dropdown" (mouseenter)="resetFilters()">
+        <span class="item">Account Type</span>
+        <div class="dropdown-menu">
+          <div (click)="setUserType('all')">
+            <span>All</span><span>{{ getAllCount() }}</span>
+          </div>
+
+          <div (click)="setUserType('admin')">
+            <span>Admin</span><span>{{ getAdminCount() }}</span>
+          </div>
+
+          <div (click)="setUserType('user')">
+            <span>Member</span><span>{{ getUserCount() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGER -->
+    <div class="group">
+      <div class="all-list" (mouseenter)="resetFilters()" (mouseenter)="openManager()" (mouseleave)="closeManager()">
+
+        <span class="item">Manager</span>
+
+        <div class="manager-menu" *ngIf="isManagerOpen" (mouseenter)="openManager()" (mouseleave)="closeManager()">
+
+          <!-- 🔍 Search -->
+          <input type="text" placeholder="🔍 Search or enter name..." [(ngModel)]="searchText"
+            (input)="searchUsers()" />
+
+          <!-- ✅ List -->
+          <div class="manager-list" *ngIf="filteredManagers.length > 0; else noUser">
+
+            <div class="manager-item" *ngFor="let n of filteredManagers; let i = index" (click)="selectManager(n)"
+              (mouseenter)="hovered = n.firstName" (mouseleave)="hovered = ''">
+
+              <!-- Avatar -->
+              <div class="avatar-circle" [ngStyle]="{'background': getDynamicGradientColor(i)}">
+                {{ getInitials(n.firstName, n.lastName) }}
+              </div>
+
+              <!-- Name -->
+              <span class="name">
+                {{ n.firstName }} {{ n.lastName }}
+              </span>
+
+              <!-- Profile -->
+              <button class="profile-btn" (click)="selectManager(n); $event.stopPropagation()">
+                Profile
+              </button>
+
+              <!-- Tooltip -->
+              <div class="tooltip" *ngIf="hovered === n.firstName">
+                Open Profile
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ❗ Not Found -->
+          <ng-template #noUser>
+            <p class="no-user">User not found</p>
+          </ng-template>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SORT -->
+    <div class="group">
+      <div class="dropdown" (mouseenter)="resetFilters()">
+        <span class="item">Sort</span>
+
+        <div class="dropdown-menu">
+
+          <div class="sort-item" [class.active]="selectedSort === 'default'" (click)="setSort('default')">
+            <span class="tick" *ngIf="selectedSort === 'default'">✔</span>
+            <span>Default</span>
+          </div>
+
+          <div class="sort-item" [class.active]="selectedSort === 'az'" (click)="setSort('az')">
+            <span class="tick" *ngIf="selectedSort === 'az'">✔</span>
+            <span>A - Z</span>
+          </div>
+
+          <div class="sort-item" [class.active]="selectedSort === 'za'" (click)="setSort('za')">
+            <span class="tick" *ngIf="selectedSort === 'za'">✔</span>
+            <span>Z - A</span>
+          </div>
+
+          <div class="sort-item" [class.active]="selectedSort === 'first'" (click)="setSort('first')">
+            <span class="tick" *ngIf="selectedSort === 'first'">✔</span>
+            <span>First Joined</span>
+          </div>
+
+          <div class="sort-item" [class.active]="selectedSort === 'last'" (click)="setSort('last')">
+            <span class="tick" *ngIf="selectedSort === 'last'">✔</span>
+            <span>Last Joined</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ✅ TEAM CARDS -->
+<div class="teams-grid">
+
+  <div class="team-card" *ngFor="let t of filteredUsers; let i = index"
+    [ngStyle]="{'background': getDynamicGradientColor(i)}">
+
+    <!-- Icons -->
+    <div class="top-icons">
+      <span class="chat-icon" (click)="openChat(t, $event)">💬</span>
+
+      <div class="menu-wrapper" (click)="$event.stopPropagation()">
+        <span class="menu-icon" (click)="toggleMenu(t)">⋯</span>
+
+        <div class="user-info-popup" *ngIf="activeMenuUserId === t.id">
+
+          <div class="popup-row">
+            <span class="popup-label">ID</span>
+            <span class="popup-value">{{ t.id }}</span>
+            <span class="copy-icon"
+              [title]="copiedField === 'id_' + t.id ? 'Copied!' : 'Copy'"
+              (click)="copyToClipboard(t.id, 'id_' + t.id)">
+              {{ copiedField === 'id_' + t.id ? '✓' : '⎘' }}
+            </span>
+          </div>
+
+          <div class="popup-row">
+            <span class="popup-label">Username</span>
+            <span class="popup-value">{{ t.username }}</span>
+            <span class="copy-icon"
+              [title]="copiedField === 'user_' + t.id ? 'Copied!' : 'Copy'"
+              (click)="copyToClipboard(t.username, 'user_' + t.id)">
+              {{ copiedField === 'user_' + t.id ? '✓' : '⎘' }}
+            </span>
+          </div>
+
+          <div class="popup-row">
+            <span class="popup-label">Email</span>
+            <span class="popup-value">{{ t.email }}</span>
+            <span class="copy-icon"
+              [title]="copiedField === 'email_' + t.id ? 'Copied!' : 'Copy'"
+              (click)="copyToClipboard(t.email, 'email_' + t.id)">
+              {{ copiedField === 'email_' + t.id ? '✓' : '⎘' }}
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Avatar -->
+    <div class="avatar">
+      {{ getInitials(t.firstName, t.lastName) }}
+    </div>
+
+    <!-- Name -->
+    <div class="user-name">
+      <span class="name-text">
+        {{ t.firstName }} {{ t.lastName }}
+      </span>
+      <span 
+        class="status-dot"
+        [ngClass]="t.status === 'online' ? 'dot-online' : 'dot-offline'"
+        [title]="t.status | titlecase">
+      </span>
+    </div>
+
+  </div>
+
+</div>
+<app-chat-window
+  *ngIf="chatUser"
+  [targetUser]="chatUser"
+  (closed)="closeChat()">
+</app-chat-window>
