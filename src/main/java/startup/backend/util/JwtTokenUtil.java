@@ -34,12 +34,7 @@ public class JwtTokenUtil {
 
     @Value("${jwt.expirationMs}")
     private Long expirationMs;
-//
-//    private final UserRepository userRepository;
-//
-//    public JwtTokenUtil(UserRepository userRepository) {
-//        this.userRepository = userRepository;
-//    }
+
     @PostConstruct
     public void init() {
         if (Objects.isNull(expirationMs) || expirationMs <= 0) {
@@ -64,12 +59,15 @@ public class JwtTokenUtil {
         }
     }
 
+    // ✅ FIX: claim key is "userId" in the tokens issued by the Auth service, not "id"
     public Long getUserIdFromRequest(HttpServletRequest request) {
-        String token=extractTokenFromRequest(request);
-        return extractAllClaims(token).get("id", Long.class); // ✅ Extract userId claim
+        String token = extractTokenFromRequest(request);
+        return extractAllClaims(token).get("userId", Long.class);
     }
+
+    // ✅ FIX: claim key is "userId", not "id"
     public Long getUserIdFromToken(String token) {
-        return extractAllClaims(token).get("id", Long.class); // ✅ Extract userId claim
+        return extractAllClaims(token).get("userId", Long.class);
     }
 
     public Date extractExpiration(String token) {
@@ -85,12 +83,19 @@ public class JwtTokenUtil {
         final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);
     }
-    // method to return all roles as  Collection<? extends GrantedAuthority> authorities
-    public  Collection<? extends GrantedAuthority> getAuthoritiesFromToken(String token) {
-        Claims claims = extractAllClaims(token);
-        List<String> roles = claims.get("roles", List.class);
 
-        return roles.stream()
+    // ✅ FIX: null-safe, and normalizes roles to always carry the ROLE_ prefix
+    public Collection<? extends GrantedAuthority> getAuthoritiesFromToken(String token) {
+        Claims claims = extractAllClaims(token);
+        Object rolesObj = claims.get("roles");
+
+        if (!(rolesObj instanceof List<?> rawRoles) || rawRoles.isEmpty()) {
+            return List.of();
+        }
+
+        return rawRoles.stream()
+                .map(Object::toString)
+                .map(role -> role.startsWith("ROLE_") ? role : "ROLE_" + role)
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
     }
@@ -124,23 +129,6 @@ public class JwtTokenUtil {
         }
     }
 
-
-
-//    public String generateToken(String username, Integer userId, Set<Role> roles) {
-//        String[] roleNames = roles.stream()
-//                .map(role -> role.getName().name())
-//                .toArray(String[]::new);
-//
-//        return Jwts.builder()
-//                .setSubject(username)
-//                .claim("roles", roleNames)
-//                .claim("id", userId)
-//                .setIssuedAt(new Date(System.currentTimeMillis()))
-//                .setExpiration(new Date(System.currentTimeMillis() + expirationMs))
-//                .signWith(secretKey, SignatureAlgorithm.HS256)
-//                .compact();
-//    }
-
     public Boolean validateToken(String token, String username) {
         try {
             final String extractedUsername = extractUsername(token);
@@ -171,30 +159,14 @@ public class JwtTokenUtil {
         logger.error("{}: {}", message, e.getMessage(), e);
     }
 
-   //  Method to get the current user based on JWT token
-//    public User getCurrentUser(HttpServletRequest request) {
-//        String token = extractTokenFromRequest(request);  // Extract token from the request header
-//        if (token == null || isTokenExpired(token)) {
-//            throw new RuntimeException("Invalid or expired token");
-//        }
-//
-//        Long userId = getUserIdFromToken(token);  // Extract user ID from token
-//        if (userId == null) {
-//            throw new RuntimeException("User ID is missing in the token");
-//        }
-//        return userRepository.findById(userId)  // Retrieve user by ID
-//                .orElseThrow(() -> new RuntimeException("User not found"));
-//    }
-
-    // Helper method to extract token from the Authorization header
     private String extractTokenFromRequest(HttpServletRequest request) {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
-            return header.substring(7);  // Extract the token (after "Bearer ")
+            return header.substring(7);
         }
         return null;
-
     }
+
     // ----------------- ADDED HELPERS (non-breaking) -----------------
 
     @SuppressWarnings("unchecked")

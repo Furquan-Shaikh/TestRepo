@@ -7,6 +7,8 @@ import startup.backend.config.FeignClientConfig;
 import startup.backend.dto.ApiResponse;
 import startup.backend.dto.UserResponse;
 
+import java.util.List;
+
 @FeignClient(
         name = "STARTUP-AUTHENTICATION-SERVICE",
         configuration = FeignClientConfig.class
@@ -15,5 +17,9 @@ public interface AuthServiceClient {
 
     @GetMapping("/api/v1/users/{id}")
     ApiResponse<UserResponse> getUserById(@PathVariable("id") Long id);
+
+    // ✅ NEW
+    @GetMapping("/api/v1/users")
+    ApiResponse<List<UserResponse>> getAllUsers();
 
 }

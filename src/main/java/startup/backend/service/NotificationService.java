@@ -45,6 +45,12 @@ public class NotificationService {
                                    NotificationType type,
                                    String email) {
 
+        if (userId == null) {
+            // Nothing to notify — task has no assignee yet. Skip silently
+            // instead of violating the NOT NULL constraint on notification.user_id.
+            return;
+        }
+
         Notification notification = Notification.builder()
                 .userId(userId)
                 .taskId(taskId)
@@ -53,12 +59,17 @@ public class NotificationService {
                 .build();
 
         notificationRepository.save(notification);
-        ApiResponse<UserResponse> response =
-                authServiceClient.getUserById(userId);
 
-        email = response.getData().getEmail();
-        if (email != null && !email.isBlank()) {
-            sendEmail(email, message);
+        try {
+            ApiResponse<UserResponse> response = authServiceClient.getUserById(userId);
+            String resolvedEmail = response != null && response.getData() != null
+                    ? response.getData().getEmail() : null;
+            if (resolvedEmail != null && !resolvedEmail.isBlank()) {
+                sendEmail(resolvedEmail, message);
+            }
+        } catch (Exception ex) {
+            // Auth service unreachable or user not found — don't fail the whole
+            // action (comment/status-change) just because email notification failed.
         }
     }
 
@@ -90,7 +101,8 @@ public class NotificationService {
      * Mark notification as read
      */
     @Transactional
-    public void markAsRead(Long notificationId, Long userId) {
+    public void
+    markAsRead(Long notificationId, Long userId) {
 
         Notification notification = notificationRepository.findById(notificationId)
                 .orElseThrow(() -> new NoSuchElementException("Notification not found"));

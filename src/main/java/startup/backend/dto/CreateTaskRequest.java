@@ -24,5 +24,7 @@ public class CreateTaskRequest {
     @NotNull(message = "Type is mandatory")
     private TaskType type;
 
-    private Long parentId; // null = root
+    private Long parentId;   // null = root
+
+    private Long assignedTo; // optional — leave null to assign later via PATCH /{id}/assign
 }

@@ -30,7 +30,6 @@ public class TaskService {
     public TaskResponse createTask(CreateTaskRequest request, Long userId) {
 
         Task parent = null;
-        System.out.println("createTask api (TaskService.java) is started !");
 
         if (request.getParentId() != null) {
             parent = taskRepository.findById(request.getParentId())
@@ -39,17 +38,16 @@ public class TaskService {
 
         Task task = Task.builder()
                 .title(request.getTitle())
-                .description("")
+                .description(request.getDescription() != null ? request.getDescription() : "")
                 .priority(request.getPriority())
                 .status(request.getStatus())
                 .type(request.getType())
                 .parentId(parent != null ? parent.getId() : null)
                 .createdBy(userId)
+                .assignedTo(request.getAssignedTo())   // ✅ now actually set
                 .build();
 
         Task saved = taskRepository.save(task);
-        System.out.println("createTask api (TaskService.java) is at the end !");
-
         return mapToResponse(saved);
     }
 
@@ -62,14 +60,12 @@ public class TaskService {
         System.out.println("getTaskById api (TaskService.java) is ended !");
         return mapToResponse(task);
     }
-	@Transactional
+    @Transactional
     public TaskResponse updateTaskStatus(Long id, Long taskId, String status) {
-        System.out.println("updateTaskStatus api (TaskService.java) is started !");
         Task task = taskRepository.findById(taskId)
                 .orElseThrow(() -> TaskLifecycleException.taskAlreadyClosed("Task not found"));
 
         TaskStatus newStatus;
-
         try {
             newStatus = TaskStatus.valueOf(status);
         } catch (Exception e) {
@@ -77,7 +73,8 @@ public class TaskService {
         }
 
         lifecycleService.changeStatus(task, newStatus);
-        if (task.getAssignedTo().equals(null)) {
+
+        if (task.getAssignedTo() == null) {   // ✅ fixed: was .equals(null), NPE-prone
             throw new CustomAccessDeniedException(
                     "You are not allowed to modify this status until you assign this task"
             );
@@ -91,7 +88,6 @@ public class TaskService {
                 NotificationType.STATUS_CHANGED,
                 ""
         );
-        System.out.println("updateTaskStatus api (TaskService.java) is ended !");
         return mapToResponse(saved);
     }
 	 @Transactional
@@ -133,6 +129,15 @@ public class TaskService {
 
     public List<TaskResponse> getRootTasks() {
         return taskRepository.findByParentIdIsNull()
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    // ---------------- GET TASKS ASSIGNED TO ME ----------------
+
+    public List<TaskResponse> getTasksAssignedToUser(Long userId) {
+        return taskRepository.findByAssignedTo(userId)
                 .stream()
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());

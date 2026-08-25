@@ -12,4 +12,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByParentId(Long parentId);
 
     List<Task> findByParentIdIsNull();
+
+    List<Task> findByAssignedTo(Long assignedTo);
 }

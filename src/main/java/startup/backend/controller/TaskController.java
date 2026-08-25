@@ -3,15 +3,14 @@ package startup.backend.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import startup.backend.dto.CreateTaskRequest;
 import startup.backend.dto.TaskResponse;
 import startup.backend.service.TaskService;
+import startup.backend.util.CurrentUserResolver;
 
 import java.util.List;
-import java.util.Map; 
+import java.util.Map;
 
 @RestController
 @RequestMapping("/ticket-tasks")
@@ -20,6 +19,16 @@ import java.util.Map;
 public class TaskController {
 
     private final TaskService taskService;
+    private final CurrentUserResolver currentUserResolver;
+
+    // ---------------- GET TASKS ASSIGNED TO ME ----------------
+    // Registered above /{id} so "assigned-to-me" is never mistaken for a Long path variable.
+
+    @GetMapping("/assigned-to-me")
+    public ResponseEntity<List<TaskResponse>> getMyTasks() {
+        Long userId = currentUserResolver.getCurrentUserId();
+        return ResponseEntity.ok(taskService.getTasksAssignedToUser(userId));
+    }
 
     // ---------------- CREATE ----------------
 
@@ -27,7 +36,7 @@ public class TaskController {
     public ResponseEntity<TaskResponse> createTask(
             @Valid @RequestBody CreateTaskRequest request) {
 
-        Long userId = getCurrentUserId();
+        Long userId = currentUserResolver.getCurrentUserId();
 
         TaskResponse response = taskService.createTask(request, userId);
 
@@ -62,7 +71,8 @@ public class TaskController {
 
         return ResponseEntity.badRequest().build();
     }
-	@PatchMapping("/{id}/status")
+
+    @PatchMapping("/{id}/status")
     public ResponseEntity<TaskResponse> updateStatus(
             @PathVariable Long id,
             @RequestBody Map<String, String> body) {
@@ -93,34 +103,4 @@ public class TaskController {
 
         return ResponseEntity.ok(response);
     }
-
-    // ---------------- HELPER ----------------
-
-    private Long getCurrentUserId() {
-
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        if (authentication == null || !authentication.isAuthenticated()) {
-            throw new RuntimeException("User not authenticated");
-        }
-
-        // principal is username (String)
-        String username = authentication.getPrincipal().toString();
-
-        // extract userId from JWT claims
-        Object idObj = ((io.jsonwebtoken.Claims)
-                authentication.getDetails()).get("id");
-
-        if (idObj instanceof Integer) {
-            return ((Integer) idObj).longValue();
-        }
-
-        if (idObj instanceof Long) {
-            return (Long) idObj;
-        }
-
-        throw new RuntimeException("User ID not found in token");
-    }
-
 }

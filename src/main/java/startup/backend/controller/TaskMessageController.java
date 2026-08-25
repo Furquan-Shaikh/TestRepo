@@ -3,11 +3,11 @@ package startup.backend.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import startup.backend.dto.AddMessageRequest;
 import startup.backend.dto.MessageResponse;
 import startup.backend.service.TaskMessageService;
+import startup.backend.util.CurrentUserResolver;
 
 import java.util.List;
 
@@ -18,6 +18,7 @@ import java.util.List;
 public class TaskMessageController {
 
     private final TaskMessageService taskMessageService;
+    private final CurrentUserResolver currentUserResolver;
 
     // ---------------- ADD COMMENT ----------------
 
@@ -26,7 +27,7 @@ public class TaskMessageController {
             @PathVariable Long taskId,
             @Valid @RequestBody AddMessageRequest request) {
 
-        Long senderId = getCurrentUserId();
+        Long senderId = currentUserResolver.getCurrentUserId();
 
         MessageResponse response =
                 taskMessageService.addMessage(taskId, request, senderId);
@@ -43,14 +44,5 @@ public class TaskMessageController {
         return ResponseEntity.ok(
                 taskMessageService.getMessagesByTaskId(taskId)
         );
-    }
-
-    // ---------------- HELPER ----------------
-
-    private Long getCurrentUserId() {
-        Object principal = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getPrincipal();
-        return (Long) principal;
     }
 }

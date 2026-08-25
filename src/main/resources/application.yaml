@@ -15,10 +15,15 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: false
+    defer-datasource-initialization: true
     open-in-view: false
     properties:
       hibernate:
         default_schema: startup_crm_db  # just to refer for native quries
+  sql:
+    init:
+      mode: always
+
 
 
   servlet:
@@ -29,8 +34,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: "***"
-    password: "***"
+    username: "anandshaha8825@gmail.com"
+    password: "ndawiqfquciifcqv"
     properties:
       mail:
         smtp:
@@ -59,8 +64,8 @@ logging:
 #      client:
 #        registration:
 #          google:
-#            client-id: "2823googleusercontent.com"
-#            client-secret: "GOCSPXI2KCe-z1-5uBSgcLAGhP"
+#            client-id: ${GOOGLE_CLIENT_ID}
+#            client-secret: ${GOOGLE_CLIENT_SECRET}
 #            scope: profile, email
 #            redirect-uri: http://localhost:8080/login/oauth2/code/google
 #            authorization-grant-type: authorization_code

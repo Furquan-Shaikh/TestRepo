@@ -51,9 +51,9 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
                     Claims claims = jwtTokenUtil.extractAllClaims(token);
 
-                    // ✅ extract userId safely
+                    // ✅ FIX: claim key is "userId", not "id"
                     Long userId = null;
-                    Object idObj = claims.get("id");
+                    Object idObj = claims.get("userId");
                     if (idObj instanceof Integer i) {
                         userId = i.longValue();
                     } else if (idObj instanceof Long l) {
@@ -67,7 +67,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                                     jwtTokenUtil.getAuthoritiesFromToken(token) // MUST be ROLE_*
                             );
 
-                    authentication.setDetails(jwtTokenUtil.extractAllClaims(token));
+                    authentication.setDetails(claims);
 
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
